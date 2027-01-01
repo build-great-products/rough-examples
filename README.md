@@ -119,7 +119,9 @@ pnpm install
 cp .dev.vars.example .dev.vars
 just dev      # http://localhost:5173
 just check    # lint, typecheck, test, build
-just deploy   # needs ~/.config/cloudflare.env
+just deploy   # by hand; needs ~/.config/cloudflare.env
 ```
 
-Deploys go to examples.rough.app with wrangler.
+### Deploys
+
+Every push to main deploys to examples.rough.app through Cloudflare Workers Builds: Cloudflare runs `pnpm run build`, then `pnpm run deploy:remote` (wrangler deploy), with Node 26 and the pnpm version from `package.json`. Build status shows on each commit in GitHub and under the Worker's Builds tab in Cloudflare. `scripts/connect-builds.sh` set this up and is safe to re-run. It needs `CLOUDFLARE_BUILDS_API_TOKEN` (a user API token with Workers Builds Configuration: Edit and Workers Scripts: Read) in `~/.config/cloudflare.env`. The signing key stays a Worker secret, so the build needs no secrets. `just deploy` still deploys by hand.

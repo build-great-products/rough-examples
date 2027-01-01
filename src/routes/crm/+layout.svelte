@@ -164,11 +164,11 @@ nav {
   gap: 4px;
   order: 3;
   width: 100%;
-  overflow-x: auto;
+  flex-wrap: wrap;
 }
 
 .nav {
-  padding: 8px 9px;
+  padding: 8px 6px;
   border-radius: 8px;
   color: var(--muted);
   font-weight: 500;
