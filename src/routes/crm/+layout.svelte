@@ -168,7 +168,7 @@ nav {
 }
 
 .nav {
-  padding: 8px 12px;
+  padding: 8px 9px;
   border-radius: 8px;
   color: var(--muted);
   font-weight: 500;
@@ -241,6 +241,10 @@ nav {
   nav {
     flex-direction: column;
     order: 0;
+  }
+
+  .nav {
+    padding: 8px 12px;
   }
 
   .me {

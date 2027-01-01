@@ -130,6 +130,7 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
   gap: 16px;
+  align-items: start;
 }
 
 h2 {
