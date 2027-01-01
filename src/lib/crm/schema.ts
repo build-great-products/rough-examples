@@ -16,15 +16,6 @@ const OPEN_STAGES = ['lead', 'qualified', 'proposal', 'negotiation'] as const
 const StageSchema = z.enum(STAGES)
 type Stage = z.infer<typeof StageSchema>
 
-const STAGE_LABELS: Record<Stage, string> = {
-  lead: 'Lead',
-  qualified: 'Qualified',
-  proposal: 'Proposal',
-  negotiation: 'Negotiation',
-  won: 'Won',
-  lost: 'Lost',
-}
-
 const isOpen = (stage: Stage): boolean =>
   (OPEN_STAGES as readonly string[]).includes(stage)
 
@@ -194,12 +185,9 @@ export {
   ListAccountsInput,
   ListDealsInput,
   MoveDealStageInput,
-  NOTE_MAX,
   NoteSchema,
-  OPEN_STAGES,
   OpenedAccountSchema,
   PipelineInput,
-  STAGE_LABELS,
   STAGES,
   StageSchema,
   StageTotalSchema,

@@ -1,21 +1,5 @@
-// Formatting for the CRM's pages. Dates are YYYY-MM-DD strings and render in
-// UTC, so the Worker and the browser agree.
-
-const dollars = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-})
-
-const money = (amount: number): string => dollars.format(amount)
-
-const shortDate = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  timeZone: 'UTC',
-})
-
-const day = (value: string): string => shortDate.format(new Date(value))
+// Formatting for the CRM's pages: the signed-in user's initials in the top
+// bar. Everything else on the pages is drawn by Rough Features.
 
 const initials = (name: string): string =>
   name
@@ -25,4 +9,4 @@ const initials = (name: string): string =>
     .slice(0, 2)
     .toUpperCase()
 
-export { day, initials, money }
+export { initials }
