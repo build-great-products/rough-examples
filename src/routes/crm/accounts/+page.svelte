@@ -48,29 +48,34 @@ let { data }: PageProps = $props()
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 table {
   width: 100%;
   min-width: 640px;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
 }
 
 th,
 td {
-  padding: 10px 14px;
+  padding: 10px var(--space-4);
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
 th {
-  color: var(--muted);
-  font-size: 0.8rem;
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-size: var(--text-meta);
   font-weight: 600;
+}
+
+tbody tr:hover {
+  background: var(--paper);
 }
 
 tbody tr:last-child td {
@@ -87,9 +92,13 @@ tbody tr:last-child td {
   text-decoration: none;
 }
 
+.name:hover {
+  text-decoration: underline;
+}
+
 small {
   display: block;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--text-meta);
 }
 </style>

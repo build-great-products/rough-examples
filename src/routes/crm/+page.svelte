@@ -27,23 +27,23 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
 
 <PageHead title="Dashboard" note={DASHBOARD_NOTE || undefined} />
 
-<div class="stats">
-  <div class="stat">
-    <span>Open pipeline</span>
-    <strong>{money(openValue)}</strong>
-    <small>{openCount} deals</small>
+<dl class="summary">
+  <div>
+    <dt>Open pipeline</dt>
+    <dd class="figure">{money(openValue)}</dd>
+    <dd>{openCount} deals</dd>
   </div>
-  <div class="stat">
-    <span>Closing in 30 days</span>
-    <strong>{money(data.closingSoon.reduce((sum, deal) => sum + deal.amount, 0))}</strong>
-    <small>{data.closingSoon.length} deals</small>
+  <div>
+    <dt>Closing in 30 days</dt>
+    <dd class="figure">{money(data.closingSoon.reduce((sum, deal) => sum + deal.amount, 0))}</dd>
+    <dd>{data.closingSoon.length} deals</dd>
   </div>
-  <div class="stat">
-    <span>Won</span>
-    <strong>{money(won?.value ?? 0)}</strong>
-    <small>{won?.count ?? 0} deals</small>
+  <div>
+    <dt>Won</dt>
+    <dd class="figure">{money(won?.value ?? 0)}</dd>
+    <dd>{won?.count ?? 0} deals</dd>
   </div>
-</div>
+</dl>
 
 <section class="widgets">
   <FeatureSlot
@@ -56,7 +56,7 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
 </section>
 
 <div class="columns">
-  <section class="card">
+  <section class="panel">
     <h2>Pipeline by stage</h2>
     <ul class="bars" role="list">
       {#each open as total (total.stage)}
@@ -69,7 +69,7 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
     </ul>
   </section>
 
-  <section class="card">
+  <section class="panel">
     <h2>Closing in the next 30 days</h2>
     <ul class="deals" role="list">
       {#each data.closingSoon as deal (deal.id)}
@@ -82,7 +82,7 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
             <strong>{money(deal.amount)}</strong>
             <small>{day(deal.expectedCloseDate)}</small>
           </div>
-          <StageChip stage={deal.stage} />
+          <span class="deal-stage"><StageChip stage={deal.stage} /></span>
         </li>
       {:else}
         <li class="muted">Nothing is due to close in the next 30 days.</li>
@@ -92,97 +92,148 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
 </div>
 
 <style>
-.stats {
+.summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  gap: 12px;
-  margin-bottom: 20px;
+  margin: 0 0 var(--space-6);
+  border-block: 1px solid var(--line);
 }
 
-.stat,
-.card {
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
+.summary > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  padding: 10px 0;
 }
 
-.stat {
-  display: grid;
-  gap: 4px;
+.summary > div + div {
+  border-top: 1px solid var(--line);
 }
 
-.stat span,
-.stat small {
+.summary dt {
+  flex-basis: 100%;
+}
+
+@media (min-width: 560px) {
+  .summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .summary > div {
+    display: grid;
+    gap: 2px;
+    align-content: start;
+    padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  }
+
+  .summary > div + div {
+    padding-left: var(--space-4);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+dt,
+dd {
+  margin: 0;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 
-.stat strong {
-  font-size: 1.5rem;
+dt {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.figure {
+  color: var(--ink);
+  font-size: var(--text-figure);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .widgets {
-  margin-bottom: 20px;
+  margin-bottom: var(--space-6);
 }
 
 .columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
+.panel {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
 h2 {
-  margin: 0 0 12px;
-  font-size: 1rem;
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-section);
 }
 
 ul {
   display: grid;
-  gap: 10px;
   margin: 0;
   padding: 0;
 }
 
+.bars {
+  gap: var(--space-3);
+}
+
 .bars li {
   display: grid;
-  grid-template-columns: 90px 1fr auto;
+  grid-template-columns: 96px 1fr auto;
   align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
+  gap: var(--space-3);
+  font-size: var(--text-ui);
 }
 
 .bar {
-  height: 10px;
-  border-radius: 5px;
-  background: #eef0f4;
-  overflow: hidden;
+  height: 8px;
+  background: var(--paper);
 }
 
 .bar span {
   display: block;
   height: 100%;
-  border-radius: 5px;
   background: var(--accent);
 }
 
+.value {
+  min-width: 8.5ch;
+  font-weight: 500;
+  text-align: right;
+}
+
 .value small {
-  color: var(--muted);
+  display: inline-block;
+  min-width: 3ch;
+  margin-left: var(--space-1);
+  text-align: left;
 }
 
 .deals li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.deals li:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .deals li:last-child {
   padding-bottom: 0;
-  border-bottom: 0;
 }
 
 .deal-main,
@@ -195,6 +246,14 @@ ul {
   text-align: right;
 }
 
+.deal-side strong {
+  font-weight: 600;
+}
+
+.deal-stage {
+  grid-column: 1 / -1;
+}
+
 .deal-name {
   color: var(--ink);
   font-weight: 600;
@@ -202,9 +261,23 @@ ul {
   overflow-wrap: anywhere;
 }
 
+.deal-name:hover {
+  text-decoration: underline;
+}
+
 small,
 .muted {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--text-meta);
+}
+
+@media (min-width: 520px) {
+  .deals li {
+    grid-template-columns: minmax(0, 1fr) auto 7.5rem;
+  }
+
+  .deal-stage {
+    grid-column: auto;
+  }
 }
 </style>

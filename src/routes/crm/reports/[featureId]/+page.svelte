@@ -47,10 +47,16 @@ const feature = $derived(
 <style>
 .crumb {
   display: inline-block;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-1);
   color: var(--muted);
-  font-size: 0.85rem;
-  text-decoration: none;
+  font-size: var(--text-ui);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+}
+
+.crumb:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
 }
 
 header {
@@ -58,13 +64,14 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 h1 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--text-title);
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
@@ -72,18 +79,29 @@ button {
   min-height: 36px;
   padding: 6px 14px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
+  font-size: var(--text-ui);
   cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .feature {
   min-width: 0;
   min-height: 400px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
+  border-radius: var(--radius);
+  background: var(--surface);
   overflow: hidden;
 }
 

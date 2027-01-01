@@ -1,47 +1,62 @@
 <script lang="ts">
 import type { Stage } from '#lib/crm/schema.ts'
 
-import { STAGE_LABELS } from '#lib/crm/schema.ts'
+import { OPEN_STAGES, STAGE_LABELS } from '#lib/crm/schema.ts'
+
+// A deal's stage as a step along the four open stages, with its name.
+// Won fills every step; lost fills none. The name is always written out,
+// so the steps and colour are never the only cue.
 
 let { stage }: { stage: Stage } = $props()
+
+const reached = $derived(
+  stage === 'won'
+    ? OPEN_STAGES.length
+    : (OPEN_STAGES as readonly string[]).indexOf(stage) + 1,
+)
 </script>
 
-<span class="chip {stage}">{STAGE_LABELS[stage]}</span>
+<span class="stage {stage}">
+  <span class="steps" aria-hidden="true">
+    {#each OPEN_STAGES as step, index (step)}
+      <span class="step" class:on={index < reached}></span>
+    {/each}
+  </span>
+  {STAGE_LABELS[stage]}
+</span>
 
 <style>
-.chip {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #eef0f4;
-  color: #3d4250;
-  font-size: 0.75rem;
-  font-weight: 600;
+.stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-size: var(--stage-size, var(--text-meta));
+  font-weight: var(--stage-weight, 500);
   white-space: nowrap;
 }
 
-.qualified {
-  background: #e7f0fb;
-  color: #1f4f8a;
+.steps {
+  display: inline-flex;
+  gap: 2px;
 }
 
-.proposal {
-  background: #f3ecfb;
-  color: #5b2f8f;
+.step {
+  width: 6px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--line);
 }
 
-.negotiation {
-  background: #fdf1dc;
-  color: #7a4a05;
+.step.on {
+  background: var(--accent);
 }
 
 .won {
-  background: #e3f4e7;
-  color: #1f6b34;
+  color: var(--ok);
 }
 
 .lost {
-  background: #fbe6e4;
-  color: #8f2820;
+  color: var(--bad);
 }
 </style>

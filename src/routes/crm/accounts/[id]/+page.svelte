@@ -132,52 +132,61 @@ const addNote = async (event: SubmitEvent) => {
 <style>
 .crumb {
   display: inline-block;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-1);
   color: var(--muted);
-  font-size: 0.85rem;
-  text-decoration: none;
+  font-size: var(--text-ui);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+}
+
+.crumb:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
 }
 
 .layout {
   display: grid;
-  gap: 20px;
+  gap: var(--space-6);
 }
 
 @media (min-width: 1100px) {
   .layout {
-    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: var(--space-5);
     align-items: start;
   }
 }
 
 .main {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
   min-width: 0;
 }
 
 .card {
-  padding: 16px;
+  padding: var(--space-4);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 h2 {
   display: flex;
   justify-content: space-between;
-  margin: 0 0 12px;
-  font-size: 1rem;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-section);
 }
 
 h2 span {
-  color: var(--muted);
-  font-weight: 500;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 600;
 }
 
 ul {
   display: grid;
-  gap: 10px;
   margin: 0;
   padding: 0;
 }
@@ -186,7 +195,22 @@ ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.rows li:last-child {
+  padding-bottom: 0;
+}
+
+.rows strong {
+  font-weight: 600;
 }
 
 .grow {
@@ -206,67 +230,93 @@ ul {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #e3e6f5;
+  background: var(--accent-soft);
   color: var(--accent);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 small,
 .muted {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--text-meta);
   overflow-wrap: anywhere;
 }
 
 form {
   display: grid;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
 }
 
 textarea {
   width: 100%;
   min-height: 0;
-  padding: 8px 10px;
+  padding: var(--space-2) 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
   resize: vertical;
+}
+
+textarea:hover {
+  border-color: var(--muted);
+}
+
+textarea::placeholder {
+  color: var(--muted);
 }
 
 .form-row {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: var(--space-3);
 }
 
 .problem {
   color: var(--bad);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 
 button {
   min-height: 36px;
   padding: 6px 14px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--accent);
   color: #fff;
   font: inherit;
+  font-size: var(--text-ui);
   font-weight: 600;
   cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.88);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .notes li {
   display: grid;
   gap: 2px;
-  padding-top: 10px;
+  padding: var(--space-3) 0 0;
+  margin-top: var(--space-3);
   border-top: 1px solid var(--line);
 }
 
+.notes li:first-child {
+  margin-top: 0;
+}
+
 .notes p {
+  max-width: 72ch;
   margin: 0;
   overflow-wrap: anywhere;
 }

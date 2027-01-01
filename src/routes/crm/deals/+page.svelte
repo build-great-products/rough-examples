@@ -8,6 +8,7 @@ import { getCrm } from '#lib/crm/context.ts'
 import { day, money } from '#lib/crm/format.ts'
 import { STAGE_LABELS, STAGES } from '#lib/crm/schema.ts'
 import PageHead from '#lib/crm/ui/PageHead.svelte'
+import StageChip from '#lib/crm/ui/StageChip.svelte'
 
 let { data }: PageProps = $props()
 const { client } = getCrm()
@@ -49,8 +50,8 @@ const move = async (deal: Deal, stage: Stage) => {
 <PageHead title="Deals" note={DEALS_NOTE || undefined}>
   {#snippet actions()}
     <div class="toggle" role="group" aria-label="Whose deals">
-      <a class:on={!data.mine} href="/crm/deals">Everyone</a>
-      <a class:on={data.mine} href="/crm/deals?owner=me">Mine</a>
+      <a class:on={!data.mine} href="/crm/deals" aria-current={!data.mine ? 'page' : undefined}>Everyone</a>
+      <a class:on={data.mine} href="/crm/deals?owner=me" aria-current={data.mine ? 'page' : undefined}>Mine</a>
     </div>
   {/snippet}
 </PageHead>
@@ -63,7 +64,7 @@ const move = async (deal: Deal, stage: Stage) => {
   {#each columns as column (column.stage)}
     <section class="column" aria-label={STAGE_LABELS[column.stage]}>
       <h2>
-        {STAGE_LABELS[column.stage]}
+        <StageChip stage={column.stage} />
         <span>{column.deals.length} · {money(column.value)}</span>
       </h2>
       {#each column.deals as deal (deal.id)}
@@ -100,18 +101,22 @@ const move = async (deal: Deal, stage: Stage) => {
 <style>
 .toggle {
   display: flex;
-  padding: 3px;
+  padding: 2px;
   border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fff;
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .toggle a {
   padding: 5px 12px;
-  border-radius: 7px;
+  border-radius: 4px;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
   text-decoration: none;
+}
+
+.toggle a:hover {
+  color: var(--ink);
 }
 
 .toggle a.on {
@@ -121,49 +126,54 @@ const move = async (deal: Deal, stage: Stage) => {
 }
 
 .problem {
-  margin: 0 0 14px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: #fbe6e4;
+  max-width: 72ch;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--bad);
+  border-radius: var(--radius);
+  background: var(--surface);
   color: var(--bad);
 }
 
 .board {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-6) var(--space-4);
   align-items: start;
 }
 
 .column {
   display: grid;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 12px;
-  background: #eceef2;
+  gap: var(--space-2);
   min-width: 0;
 }
 
 h2 {
+  --stage-size: var(--text-body);
+  --stage-weight: 600;
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  margin: 2px 4px 4px;
-  font-size: 0.9rem;
+  gap: var(--space-1) var(--space-2);
+  margin: 0 0 var(--space-1);
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ink);
+  font-size: var(--text-body);
 }
 
 h2 span {
   color: var(--muted);
-  font-weight: 500;
+  font-size: var(--text-ui);
+  font-weight: 400;
 }
 
 .deal {
   display: grid;
-  gap: 3px;
-  padding: 10px 12px;
+  padding: var(--space-3);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fff;
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .deal p {
@@ -173,34 +183,46 @@ h2 span {
 .account {
   color: var(--ink);
   font-weight: 600;
+  line-height: 1.3;
   text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+.account:hover {
+  text-decoration: underline;
 }
 
 .name,
 .meta {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 
-.amount {
+.deal .amount {
+  margin-top: var(--space-2);
   font-weight: 600;
 }
 
 .stuck {
   display: block;
-  color: #9a5b00;
+  color: var(--warn);
   font-weight: 600;
 }
 
 .move select {
   width: 100%;
-  margin-top: 6px;
+  margin-top: var(--space-3);
   min-height: 32px;
   padding: 4px 8px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-ui);
+}
+
+.move select:hover:not(:disabled) {
+  border-color: var(--muted);
 }
 
 .sr {
@@ -212,8 +234,8 @@ h2 span {
 }
 
 .empty {
-  margin: 4px;
+  margin: 0;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 </style>
