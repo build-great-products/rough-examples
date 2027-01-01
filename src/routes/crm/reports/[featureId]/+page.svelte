@@ -3,6 +3,7 @@ import { page } from '$app/state'
 
 import { getCrm } from '#lib/crm/context.ts'
 import { REPORTS } from '#lib/crm/surface-info.ts'
+import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
 
 // One report, full width. The id comes from the URL, so it is checked
 // against the Surface's published Features before it is mounted.
@@ -33,9 +34,11 @@ const feature = $derived(
       Edit in the Builder
     </button>
   </header>
-  {#key feature.id}
-    <div class="feature" data-rough-status={rough.status} {@attach rough.mount(REPORTS.key, feature.id)}></div>
-  {/key}
+  <SurfaceFrame surfaceKey={REPORTS.key}>
+    {#key feature.id}
+      <div class="feature" data-rough-status={rough.status} {@attach rough.mount(REPORTS.key, feature.id)}></div>
+    {/key}
+  </SurfaceFrame>
 {:else if rough.status === 'unconfigured'}
   <p class="muted">Rough is not set up here yet.</p>
 {:else if !rough.settled}

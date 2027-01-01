@@ -1,14 +1,13 @@
 <script lang="ts">
 import type { PageProps } from './$types'
 
-import { ACCOUNT_NOTE } from '#lib/copy.ts'
-
 import { getCrm } from '#lib/crm/context.ts'
 import { day, initials, money } from '#lib/crm/format.ts'
 import { NOTE_MAX } from '#lib/crm/schema.ts'
 import { ACCOUNT_PANEL } from '#lib/crm/surface-info.ts'
 import PageHead from '#lib/crm/ui/PageHead.svelte'
 import StageChip from '#lib/crm/ui/StageChip.svelte'
+import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
 import FeatureSlot from '#lib/patterns/FeatureSlot.svelte'
 
 let { data }: PageProps = $props()
@@ -54,7 +53,6 @@ const addNote = async (event: SubmitEvent) => {
 <PageHead
   title={account.name}
   sub="{account.industry} · {account.city} · Owner: {account.ownerName}"
-  note={ACCOUNT_NOTE || undefined}
 />
 
 <div class="layout">
@@ -120,12 +118,14 @@ const addNote = async (event: SubmitEvent) => {
   </div>
 
   <aside class="panel">
-    <FeatureSlot
-      session={rough}
-      surfaceKey={ACCOUNT_PANEL.key}
-      title="Panel"
-      promptList={ACCOUNT_PANEL.promptList}
-    />
+    <SurfaceFrame surfaceKey={ACCOUNT_PANEL.key}>
+      <FeatureSlot
+        session={rough}
+        surfaceKey={ACCOUNT_PANEL.key}
+        title="Panel"
+        promptList={ACCOUNT_PANEL.promptList}
+      />
+    </SurfaceFrame>
   </aside>
 </div>
 

@@ -1,14 +1,13 @@
 <script lang="ts">
 import type { PageProps } from './$types'
 
-import { DASHBOARD_NOTE } from '#lib/copy.ts'
-
 import { getCrm } from '#lib/crm/context.ts'
 import { day, money } from '#lib/crm/format.ts'
 import { isOpen, STAGE_LABELS } from '#lib/crm/schema.ts'
 import { DASHBOARD_WIDGET } from '#lib/crm/surface-info.ts'
 import PageHead from '#lib/crm/ui/PageHead.svelte'
 import StageChip from '#lib/crm/ui/StageChip.svelte'
+import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
 import FeatureSlot from '#lib/patterns/FeatureSlot.svelte'
 
 let { data }: PageProps = $props()
@@ -25,7 +24,19 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
   <title>Dashboard · Quillfeather CRM</title>
 </svelte:head>
 
-<PageHead title="Dashboard" note={DASHBOARD_NOTE || undefined} />
+<PageHead title="Dashboard" />
+
+<section class="widgets">
+  <SurfaceFrame surfaceKey={DASHBOARD_WIDGET.key}>
+    <FeatureSlot
+      session={rough}
+      surfaceKey={DASHBOARD_WIDGET.key}
+      title="Widgets"
+      promptList={DASHBOARD_WIDGET.promptList}
+      layout="grid"
+    />
+  </SurfaceFrame>
+</section>
 
 <dl class="summary">
   <div>
@@ -44,16 +55,6 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
     <dd>{won?.count ?? 0} deals</dd>
   </div>
 </dl>
-
-<section class="widgets">
-  <FeatureSlot
-    session={rough}
-    surfaceKey={DASHBOARD_WIDGET.key}
-    title="Widgets"
-    promptList={DASHBOARD_WIDGET.promptList}
-    layout="grid"
-  />
-</section>
 
 <div class="columns">
   <section class="panel">
@@ -94,7 +95,7 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
 <style>
 .summary {
   display: grid;
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-5);
   border-block: 1px solid var(--line);
 }
 

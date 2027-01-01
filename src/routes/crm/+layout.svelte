@@ -49,13 +49,41 @@ const ROLE_LABELS = {
   manager: 'Sales manager',
   viewer: 'Viewer',
 }
+
+// Outlines around the places Rough Features show. On by default; the
+// visitor's choice is kept in localStorage.
+const OUTLINES_KEY = 'rough-examples:surface-outlines'
+let outlines = $state(true)
+
+$effect(() => {
+  try {
+    outlines = localStorage.getItem(OUTLINES_KEY) !== 'off'
+  } catch {
+    // Storage can be blocked; keep the default.
+  }
+})
+
+const toggleOutlines = () => {
+  outlines = !outlines
+  try {
+    localStorage.setItem(OUTLINES_KEY, outlines ? 'on' : 'off')
+  } catch {
+    // Storage can be blocked; the choice lasts until the page reloads.
+  }
+}
 </script>
 
-<div class="crm" {@attach rough.attach}>
+<div class="crm" data-outlines={outlines ? 'on' : 'off'} {@attach rough.attach}>
   <div class="example-bar">
-    <a class="back" href="/">Rough examples</a>
-    <span class="sep" aria-hidden="true">/</span>
-    <span>CRM</span>
+    <span class="where">
+      <a class="back" href="/">Rough examples</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span>CRM</span>
+    </span>
+    <button type="button" class="outline-toggle" aria-pressed={outlines} onclick={toggleOutlines}>
+      <span class="switch" aria-hidden="true"></span>
+      Outline<span class="long"> Rough Surfaces</span>
+    </button>
     <a class="source" href="https://github.com/build-great-products/rough-examples/tree/main/src/lib/crm">Source</a>
   </div>
   <div class="frame">
@@ -94,7 +122,8 @@ const ROLE_LABELS = {
  * Quillfeather's tokens. Six colours do the work: a bottle-green rail for
  * the app's own chrome, a cool pale ground, white surfaces, ink, hairlines
  * and one green for actions and selection. Amber and red are kept for
- * state (a stuck deal, an error) and never used as decoration. One family,
+ * state (a stuck deal, an error) and never used as decoration. Plum is not
+ * Quillfeather's: it marks where Rough Features show. One family,
  * IBM Plex Sans, self-hosted, on a fixed rem scale; figures are tabular so
  * money lines up.
  */
@@ -112,6 +141,8 @@ const ROLE_LABELS = {
   --warn: #8a5300;
   --bad: #a3261c;
   --ok: #1d6b3c;
+  --rough: #6a3f8f;
+  --rough-soft: #f6f1f9;
 
   --text-meta: 0.8125rem;
   --text-ui: 0.875rem;
@@ -162,13 +193,19 @@ const ROLE_LABELS = {
 
 .example-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
-  padding: 6px var(--space-4);
+  gap: var(--space-1) var(--space-4);
+  padding: 4px var(--space-4);
   border-bottom: 1px solid var(--line);
   background: var(--surface);
   color: var(--muted);
   font-size: var(--text-meta);
+}
+
+.where {
+  display: flex;
+  gap: var(--space-2);
 }
 
 .example-bar a {
@@ -180,10 +217,78 @@ const ROLE_LABELS = {
   text-decoration: underline;
 }
 
-.example-bar .source {
+.outline-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   margin-left: auto;
+  padding: 2px var(--space-1);
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.outline-toggle:hover {
+  color: var(--rough);
+}
+
+.switch {
+  position: relative;
+  width: 26px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--muted);
+  transition: background-color 160ms ease-out;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 160ms ease-out;
+}
+
+.outline-toggle[aria-pressed="true"] .switch {
+  background: var(--rough);
+}
+
+.outline-toggle[aria-pressed="true"] .switch::after {
+  transform: translateX(12px);
+}
+
+.example-bar .source {
   color: var(--muted);
   text-decoration: underline;
+}
+
+@media (max-width: 479px) {
+  .example-bar {
+    column-gap: var(--space-3);
+  }
+
+  .long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::after {
+    transition: none;
+  }
 }
 
 .frame {

@@ -1,15 +1,13 @@
 <script lang="ts">
 import type { Snippet } from 'svelte'
 
-// A page's title, an optional line under it, actions on the right, and a
-// small note about the Rough pattern the page shows.
+// A page's title, an optional line under it, and actions on the right.
 
 let {
   title,
   sub,
-  note,
   actions,
-}: { title: string; sub?: string; note?: string; actions?: Snippet } = $props()
+}: { title: string; sub?: string; actions?: Snippet } = $props()
 </script>
 
 <header class="head">
@@ -19,12 +17,6 @@ let {
   </div>
   {#if actions}<div class="actions">{@render actions()}</div>{/if}
 </header>
-{#if note}
-  <aside class="note" aria-label="About this page">
-    <strong>About this page.</strong>
-    {note}
-  </aside>
-{/if}
 
 <style>
 .head {
@@ -33,7 +25,7 @@ let {
   align-items: end;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .titles {
@@ -55,24 +47,5 @@ h1 {
 .actions {
   display: flex;
   gap: var(--space-2);
-}
-
-/* The note speaks about the example, not as Quillfeather, so it sits
-   outside the app's surfaces: no fill, a full hairline, a capped measure. */
-.note {
-  max-width: 60ch;
-  margin: 0 0 var(--space-5);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--muted);
-  font-size: var(--text-ui);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.note strong {
-  color: var(--ink);
-  font-weight: 600;
 }
 </style>

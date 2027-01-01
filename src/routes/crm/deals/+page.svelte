@@ -2,8 +2,6 @@
 import type { Deal, Stage } from '#lib/crm/schema.ts'
 import type { PageProps } from './$types'
 
-import { DEALS_NOTE } from '#lib/copy.ts'
-
 import { getCrm } from '#lib/crm/context.ts'
 import { day, money } from '#lib/crm/format.ts'
 import { STAGE_LABELS, STAGES } from '#lib/crm/schema.ts'
@@ -47,7 +45,7 @@ const move = async (deal: Deal, stage: Stage) => {
   <title>Deals · Quillfeather CRM</title>
 </svelte:head>
 
-<PageHead title="Deals" note={DEALS_NOTE || undefined}>
+<PageHead title="Deals">
   {#snippet actions()}
     <div class="toggle" role="group" aria-label="Whose deals">
       <a class:on={!data.mine} href="/crm/deals" aria-current={!data.mine ? 'page' : undefined}>Everyone</a>
