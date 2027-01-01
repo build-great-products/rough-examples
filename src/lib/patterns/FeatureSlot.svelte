@@ -72,6 +72,8 @@ h2 {
 
 .grid {
   grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  /* Each widget keeps its own height instead of stretching to its row. */
+  align-items: start;
 }
 
 .feature {
