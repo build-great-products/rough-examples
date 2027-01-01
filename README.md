@@ -1,6 +1,6 @@
 # Rough examples
 
-Example apps that show how to add Rough to a SaaS product. Each is a small version of a familiar kind of app, with its own small API and Rough Features built in. Nothing is built yet: this README is the plan. The apps will run at examples.rough.app, and the Rough docs will link to them.
+Example apps that show how to add Rough to a SaaS product. Each is a small version of a familiar kind of app, with its own small API and Rough Features built in. The CRM is built and live at https://examples.rough.app. The helpdesk and the project tracker aren't built yet, so for those two this README is still the plan. The apps will run at examples.rough.app, and the Rough docs will link to them.
 
 The focus is what is specific to Rough: which capabilities to give Features, how to show Features in your UI, and how to use the metadata Rough gives you (screenshots, owners). Not languages or frameworks: an agent can translate code between those easily. What it needs is good examples of the design choices. Agents are a main reader, so each app will keep its capability choices and the reasons for them in one place an agent can read.
 
@@ -22,13 +22,23 @@ Each app models a popular kind of SaaS app: the reads that fit what its users as
 
 ### CRM
 
-Accounts, contacts, and deals moving through pipeline stages. Users ask what's in their pipeline, what closes this month, what's stuck in a stage, and what's happening with an account.
+A small CRM for an invented company, Quillfeather, which sells booking software to small businesses. It has 12 accounts, 20 deals, contacts, notes and five users: three sales reps, a sales manager and a viewer from finance.
 
-- Reads: `listDeals({ stage, ownerId, closingBefore })` with account name, amount, stage, owner name and expected close date. `getAccount({ accountId })` with its contacts and open deals.
-- Subscriptions: `watchPipelineTotals`, count and value per stage, for a dashboard widget. `watchCurrentAccount`, the account the user has open, for a panel on the account page.
-- Writes: `moveDealStage({ dealId, stage })` and `addNote({ accountId, body })`.
-- Left out: deleting or merging accounts and contacts, bulk import, editing deal amounts. These are hard to undo or change reported numbers, and a Feature doesn't need them to be useful. Contacts come back without personal details a report doesn't need.
-- Teaches: filters as inputs, one read that joins the records a page needs, and a current-record Subscription for a record page.
+- Reads: `listDeals` (filter by stage, owner and close date), `listAccounts` (filter by owner and industry) and `getAccount` (one account with its contacts, open deals and five newest notes). `listAccounts` wasn't in the original plan. Without it a Feature could only find accounts through their deals, and "accounts that have gone quiet" or "accounts with no open deals" are common things to ask for.
+- Subscriptions: `watchPipelineTotals` (count and value per stage, updated when anyone changes a deal) and `watchCurrentAccount` (the account the user has open, or null).
+- Writes: `moveDealStage` and `addNote`. Only a deal's owner or a sales manager can move it, and viewers can't add notes. The server checks both on every call.
+- Surfaces: an account panel (`crm-account-panel`) that gets the current account and the two writes, a dashboard widget (`crm-dashboard-widget`) that gets the pipeline totals and the deal list, read only, and a full Reports page (`crm-reports`) that gets all the reads, the pipeline Subscription and both writes.
+- Left out: deleting or merging accounts and contacts, bulk import, editing deal amounts, creating deals, changing a deal's owner, and emailing a contact. They are hard to undo, change reported numbers, or reach a customer. Contact email and phone are left out of the data too.
+- Teaches:
+  - giving each Surface its own short list of capabilities
+  - letting a Feature say "me" when it means the signed-in user
+  - working out fields like `daysInStage` and `canEdit` on the server
+  - telling a panel Feature which record it is on
+  - checking permission on the server for every call
+  - writing samples that never look like live data
+  - showing Features in a gallery with their screenshots and owners
+
+The full reasoning for each choice is in `src/lib/crm/CAPABILITIES.md`.
 
 ### Helpdesk
 
@@ -68,21 +78,23 @@ This is the plan, and it will change as the apps get built.
 ```
 src/
   routes/
-    crm/                 pages and API routes for the CRM
-    helpdesk/            pages and API routes for the helpdesk
-    projects/            pages and API routes for the project tracker
-    api/rough-token/     signs the Rough identity token
+    crm/                 pages, and the API routes under crm/api/
+    helpdesk/            (planned)
+    projects/            (planned)
+    api/rough-token/[app]/  signs the Rough identity token
   lib/
-    crm/                 data model, capabilities, Surfaces, CAPABILITIES.md
-    helpdesk/
-    projects/
+    crm/                 schema.ts, capabilities.ts, surface-info.ts, surfaces.ts,
+                         client.ts, ui/, CAPABILITIES.md
+    helpdesk/            (planned)
+    projects/            (planned)
     server/
-      crm/               in-memory data and the small API
-      helpdesk/
-      projects/
-      rough/             token signing
-    patterns/            shared UI: gallery, record panel, widget, empty state, Builder pane
-    rough/               starting the Rough client in the browser
+      crm/               seed.ts, state.ts (in-memory data), api.ts (the API
+                         and its permission checks), http.ts, load.ts
+      rough/             token.ts (signing), identity.ts (who the visitor is)
+    patterns/            shared UI: FeatureGallery, FeatureSlot (record panel,
+                         widget), EmptyState, BuildButton
+    rough/               session.svelte.ts: one Rough client for all of an
+                         app's Surfaces
 ```
 
 Each app's `CAPABILITIES.md` lists its capabilities and why each one exists or was left out. That's the file to point an agent at.
@@ -91,13 +103,23 @@ Each app's API is small and lives in the same app, so the capability code calls 
 
 ## Running at examples.rough.app
 
-This is a proposal.
-
 - Stack: the same as our demo apps. SvelteKit on a Cloudflare Worker, pnpm, TypeScript, Zod 4 and `@roughapp/feature` (the current 0.9.8 release).
 - No sign-in and no database. Every visitor is the same example user in one shared account, so everyone sees the same published Features.
 - Data lives in the Worker's memory, seeded with made-up records. It goes back to the seed on each deploy or when the Worker idles, and each collection is capped, since anyone can change it.
-- The server signs a short-lived Rough identity token (RS256, 5 minutes) with a signing key it keeps secret. The browser fetches it from `/api/rough-token`, and the SDK exchanges it for a Rough session.
+- The server signs a short-lived Rough identity token (RS256, 5 minutes) with a signing key it keeps secret. The browser fetches it from `/api/rough-token/crm`, and the SDK exchanges it for a Rough session.
 - Unlike the demo apps, this site is public, and meant to be found and linked from the docs.
 - Visitors can build new Features, but only with one cheap model, GPT Luna.
 
-Running it locally will be documented once there's code.
+### Running it locally
+
+You need pnpm and just. Run `pnpm install`, then copy `.dev.vars.example` to `.dev.vars` and fill in the Rough values. Without them the pages still work, but the Surfaces will tell you Rough isn't set up. Start it with `just dev`, and run `just check` before you push.
+
+```bash
+pnpm install
+cp .dev.vars.example .dev.vars
+just dev      # http://localhost:5173
+just check    # lint, typecheck, test, build
+just deploy   # needs ~/.config/cloudflare.env
+```
+
+Deploys go to examples.rough.app with wrangler.
