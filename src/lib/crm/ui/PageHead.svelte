@@ -1,8 +1,8 @@
 <script lang="ts">
 import type { Component, Snippet } from 'svelte'
 
-// A page's title with its icon, a short line saying what the page is for,
-// and the page's main action on the right.
+// A page's title with its icon, an optional line under it (a record's
+// details), and the page's main action on the right.
 
 let {
   title,

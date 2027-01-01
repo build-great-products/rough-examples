@@ -13,11 +13,7 @@ let { data }: PageProps = $props()
   <title>Accounts · Quillfeather CRM</title>
 </svelte:head>
 
-<PageHead
-  title="Accounts"
-  icon={Buildings}
-  sub="The {data.accounts.length} businesses we sell to, and who looks after each one."
-/>
+<PageHead title="Accounts" icon={Buildings} />
 
 <div class="table-wrap">
   <table>

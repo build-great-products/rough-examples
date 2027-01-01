@@ -48,7 +48,7 @@ const move = async (deal: Deal, stage: Stage) => {
   <title>Deals · Quillfeather CRM</title>
 </svelte:head>
 
-<PageHead title="Deals" icon={Handshake} sub="Every deal, by stage. You can move the deals you own.">
+<PageHead title="Deals" icon={Handshake}>
 
   {#snippet actions()}
     <div class="toggle" role="group" aria-label="Whose deals">

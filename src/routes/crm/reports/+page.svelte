@@ -15,7 +15,7 @@ const { rough } = getCrm()
   <title>Reports · Quillfeather CRM</title>
 </svelte:head>
 
-<PageHead title="Reports" icon={ChartBar} sub="Reports your team built with Rough. Open one, or build your own.">
+<PageHead title="Reports" icon={ChartBar}>
   {#snippet actions()}
     <BuildButton session={rough} surfaceKey={REPORTS.key} label="Build a report" />
   {/snippet}

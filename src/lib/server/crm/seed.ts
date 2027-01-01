@@ -267,4 +267,4 @@ const seedFor = (today: Date): Data => {
 
 export type { Data, StoredAccount, StoredDeal, StoredNote, StoredUser }
 
-export { addDays, isoDate, seedFor, VISITOR_ID }
+export { isoDate, seedFor, VISITOR_ID }
