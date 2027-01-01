@@ -32,8 +32,8 @@ let {
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 .titles {
@@ -42,27 +42,37 @@ let {
 
 h1 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--text-title);
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
 .sub {
-  margin: 6px 0 0;
+  margin: var(--space-1) 0 0;
   color: var(--muted);
 }
 
 .actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
+/* The note speaks about the example, not as Quillfeather, so it sits
+   outside the app's surfaces: no fill, a full hairline, a capped measure. */
 .note {
-  margin: 0 0 20px;
-  padding: 10px 14px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  background: var(--accent-soft);
-  font-size: 0.88rem;
+  max-width: 60ch;
+  margin: 0 0 var(--space-5);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: var(--text-ui);
   line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.note strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 </style>

@@ -21,6 +21,7 @@
     "lint": "biome check ."
   },
   "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "6.0.1",
     "@roughapp/feature": "0.9.8",
     "jose": "6.2.12",
     "zod": "4.6.7"

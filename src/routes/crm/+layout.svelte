@@ -1,4 +1,6 @@
 <script lang="ts">
+import '@fontsource-variable/ibm-plex-sans'
+
 import { untrack } from 'svelte'
 
 import type { LayoutProps } from './$types'
@@ -52,14 +54,17 @@ const ROLE_LABELS = {
 <div class="crm" {@attach rough.attach}>
   <div class="example-bar">
     <a class="back" href="/">Rough examples</a>
-    <span class="sep">/</span>
+    <span class="sep" aria-hidden="true">/</span>
     <span>CRM</span>
     <a class="source" href="https://github.com/build-great-products/rough-examples/tree/main/src/lib/crm">Source</a>
   </div>
   <div class="frame">
     <aside class="side">
       <a class="brand" href="/crm">
-        <span class="logo" aria-hidden="true">Q</span>
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="vane" d="M19.5 3.5c-6.2.6-10.4 4.9-11.3 11.6l3.6-.4c4.6-1.2 7.4-5.6 7.7-11.2Z" />
+          <path class="shaft" d="M19.5 3.5 4.5 20.5" />
+        </svg>
         Quillfeather
       </a>
       <nav aria-label="CRM">
@@ -85,42 +90,99 @@ const ROLE_LABELS = {
 </div>
 
 <style>
+/*
+ * Quillfeather's tokens. Six colours do the work: a bottle-green rail for
+ * the app's own chrome, a cool pale ground, white surfaces, ink, hairlines
+ * and one green for actions and selection. Amber and red are kept for
+ * state (a stuck deal, an error) and never used as decoration. One family,
+ * IBM Plex Sans, self-hosted, on a fixed rem scale; figures are tabular so
+ * money lines up.
+ */
 .crm {
-  --accent: #3b4cca;
-  --accent-soft: #eceefc;
-  --ink: #1b1d24;
-  --muted: #646877;
-  --line: #e1e3ea;
-  --paper: #f6f7f9;
-  --bad: #b3261e;
-  --ok: #1f7a3a;
+  --rail: #1f3b35;
+  --rail-ink: #e4ede9;
+  --rail-muted: #a9bdb6;
+  --paper: #f1f3f0;
+  --surface: #fff;
+  --ink: #18211e;
+  --muted: #58635f;
+  --line: #d3dad6;
+  --accent: #1d5e4e;
+  --accent-soft: #e1ece7;
+  --warn: #8a5300;
+  --bad: #a3261c;
+  --ok: #1d6b3c;
+
+  --text-meta: 0.8125rem;
+  --text-ui: 0.875rem;
+  --text-body: 0.9375rem;
+  --text-section: 1.0625rem;
+  --text-figure: 1.375rem;
+  --text-title: 1.75rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius: 6px;
+
   min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
+  font-family: "IBM Plex Sans Variable", system-ui, sans-serif;
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.crm :global(::selection) {
+  background: #c5ddd3;
+  color: var(--ink);
+}
+
+.crm :global(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.crm :global(a) {
+  text-underline-offset: 0.2em;
+}
+
+.crm :global(h1),
+.crm :global(h2),
+.crm :global(h3) {
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .example-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background: #111318;
-  color: #c9ccd6;
-  font-size: 0.85rem;
+  gap: var(--space-2);
+  padding: 6px var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-meta);
 }
 
 .example-bar a {
-  color: #fff;
+  color: var(--ink);
   text-decoration: none;
 }
 
-.sep {
-  opacity: 0.5;
+.example-bar a:hover {
+  text-decoration: underline;
 }
 
 .example-bar .source {
   margin-left: auto;
-  color: #c9ccd6;
+  color: var(--muted);
   text-decoration: underline;
 }
 
@@ -133,126 +195,155 @@ const ROLE_LABELS = {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--line);
-  background: #fff;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  background: var(--rail);
+  color: var(--rail-ink);
+}
+
+.side :global(:focus-visible) {
+  outline-color: var(--rail-ink);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: var(--ink);
-  font-weight: 700;
+  gap: var(--space-2);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
-.logo {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.9rem;
+.mark {
+  width: 22px;
+  height: 22px;
+}
+
+.vane {
+  fill: #9fc9b8;
+}
+
+.shaft {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
 nav {
   display: flex;
-  gap: 4px;
   order: 3;
   width: 100%;
   flex-wrap: wrap;
+  gap: 2px;
+  margin: 0 calc(var(--space-2) * -1);
 }
 
 .nav {
-  padding: 8px 6px;
-  border-radius: 8px;
-  color: var(--muted);
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  color: var(--rail-muted);
+  font-size: var(--text-ui);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
 }
 
+.nav:hover {
+  color: #fff;
+}
+
 .nav.on {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
   font-weight: 600;
 }
 
 .me {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   margin-left: auto;
 }
 
 .avatar {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: #f0d9c4;
-  color: #5b3a1e;
-  font-size: 0.8rem;
-  font-weight: 700;
+  background: #9fc9b8;
+  color: var(--rail);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .who {
   display: grid;
-  line-height: 1.2;
-  font-size: 0.85rem;
+  line-height: 1.25;
+  font-size: var(--text-meta);
+}
+
+.who strong {
+  font-weight: 600;
 }
 
 .who small {
-  color: var(--muted);
+  color: var(--rail-muted);
+  font-size: inherit;
 }
 
 .main {
   min-width: 0;
-  padding: 20px 16px 96px;
+  padding: var(--space-5) var(--space-4) var(--space-7);
 }
 
 .made-up {
-  margin: 32px 0 0;
+  margin: var(--space-6) 0 0;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--text-meta);
 }
 
 @media (min-width: 900px) {
   .frame {
-    grid-template-columns: 220px minmax(0, 1fr);
-    min-height: calc(100vh - 37px);
+    grid-template-columns: 208px minmax(0, 1fr);
+    min-height: calc(100vh - 31px);
   }
 
   .side {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
-    gap: 20px;
-    padding: 20px 12px;
-    border-right: 1px solid var(--line);
-    border-bottom: 0;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-3);
+  }
+
+  .brand {
+    padding: 0 var(--space-2);
   }
 
   nav {
     flex-direction: column;
     order: 0;
+    margin: 0;
   }
 
   .nav {
-    padding: 8px 12px;
+    padding: 7px var(--space-2);
+    font-size: var(--text-body);
   }
 
   .me {
     margin: auto 0 0;
+    padding: var(--space-3) var(--space-2) 0;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
   }
 
   .main {
-    padding: 28px 32px 96px;
+    max-width: 1240px;
+    padding: var(--space-6) var(--space-6) var(--space-7);
   }
 }
 </style>
