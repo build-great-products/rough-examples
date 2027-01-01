@@ -1,5 +1,7 @@
 <script lang="ts" generics="Key extends string">
 import type { RoughFeature } from '@roughapp/feature'
+import ImageIcon from 'phosphor-svelte/lib/Image'
+import PencilSimple from 'phosphor-svelte/lib/PencilSimple'
 
 import type { RoughSession } from '#lib/rough/session.svelte.ts'
 
@@ -63,6 +65,7 @@ const ownerLabel = (feature: RoughFeature): string => {
             </a>
           {:else}
             <div class="shot placeholder" aria-hidden="true">
+              <ImageIcon size="28" weight="duotone" />
               <span>Screenshot on its way</span>
             </div>
           {/if}
@@ -78,6 +81,7 @@ const ownerLabel = (feature: RoughFeature): string => {
               disabled={!session.ready || session.opening}
               onclick={() => session.openBuilder(surfaceKey, feature.id)}
             >
+              <PencilSimple size="15" aria-hidden="true" />
               Edit
             </button>
           </div>
@@ -143,7 +147,7 @@ const ownerLabel = (feature: RoughFeature): string => {
   grid-template-rows: auto 1fr auto;
   overflow: hidden;
   border: 1px solid var(--line, #d9d6cf);
-  border-radius: var(--radius, 12px);
+  border-radius: var(--radius-panel, 12px);
   background: var(--surface, #fff);
 }
 
@@ -162,7 +166,9 @@ const ownerLabel = (feature: RoughFeature): string => {
 
 .placeholder {
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
   color: var(--muted, #6b6860);
   font-size: 0.875rem;
 }
@@ -198,6 +204,9 @@ const ownerLabel = (feature: RoughFeature): string => {
 
 .open,
 .edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 32px;
   padding: 5px 12px;
   border: 1px solid var(--line, #d9d6cf);

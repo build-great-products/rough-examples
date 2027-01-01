@@ -1,4 +1,6 @@
 <script lang="ts" generics="Key extends string">
+import Plus from 'phosphor-svelte/lib/Plus'
+
 import type { RoughSession } from '#lib/rough/session.svelte.ts'
 
 // Our own button to open the Builder: creates a draft on the Surface (or
@@ -25,21 +27,25 @@ let {
     disabled={!session.ready || session.opening}
     onclick={() => session.openBuilder(surfaceKey)}
   >
+    <Plus size="16" weight="bold" aria-hidden="true" />
     {session.opening ? 'Opening...' : label}
   </button>
 {/if}
 
 <style>
 .build {
-  min-height: 36px;
-  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 16px;
   border: 1px solid var(--accent, #3b4cca);
   border-radius: var(--radius, 8px);
   background: var(--accent, #3b4cca);
   color: #fff;
   font: inherit;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
 }

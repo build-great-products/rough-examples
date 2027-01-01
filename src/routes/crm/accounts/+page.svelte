@@ -1,4 +1,6 @@
 <script lang="ts">
+import Buildings from 'phosphor-svelte/lib/Buildings'
+
 import type { PageProps } from './$types'
 
 import { day, money } from '#lib/crm/format.ts'
@@ -11,7 +13,11 @@ let { data }: PageProps = $props()
   <title>Accounts · Quillfeather CRM</title>
 </svelte:head>
 
-<PageHead title="Accounts" sub="{data.accounts.length} accounts" />
+<PageHead
+  title="Accounts"
+  icon={Buildings}
+  sub="The {data.accounts.length} businesses we sell to, and who looks after each one."
+/>
 
 <div class="table-wrap">
   <table>
@@ -48,7 +54,7 @@ let { data }: PageProps = $props()
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-panel);
   background: var(--surface);
 }
 
@@ -61,7 +67,7 @@ table {
 
 th,
 td {
-  padding: 10px var(--space-4);
+  padding: var(--space-3) var(--space-5);
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;

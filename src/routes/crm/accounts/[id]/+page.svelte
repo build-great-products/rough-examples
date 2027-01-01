@@ -1,4 +1,10 @@
 <script lang="ts">
+import AddressBook from 'phosphor-svelte/lib/AddressBook'
+import Buildings from 'phosphor-svelte/lib/Buildings'
+import Handshake from 'phosphor-svelte/lib/Handshake'
+import NotePencil from 'phosphor-svelte/lib/NotePencil'
+import Plus from 'phosphor-svelte/lib/Plus'
+
 import type { PageProps } from './$types'
 
 import { getCrm } from '#lib/crm/context.ts'
@@ -52,13 +58,14 @@ const addNote = async (event: SubmitEvent) => {
 <a class="crumb" href="/crm/accounts">Accounts</a>
 <PageHead
   title={account.name}
+  icon={Buildings}
   sub="{account.industry} · {account.city} · Owner: {account.ownerName}"
 />
 
 <div class="layout">
   <div class="main">
     <section class="card">
-      <h2>Open deals <span>{money(openValue)}</span></h2>
+      <h2><Handshake size="20" weight="duotone" aria-hidden="true" /> Open deals <span class="total">{money(openValue)}</span></h2>
       <ul class="rows" role="list">
         {#each account.openDeals as deal (deal.id)}
           <li>
@@ -76,7 +83,7 @@ const addNote = async (event: SubmitEvent) => {
     </section>
 
     <section class="card">
-      <h2>Contacts</h2>
+      <h2><AddressBook size="20" weight="duotone" aria-hidden="true" /> Contacts</h2>
       <ul class="rows" role="list">
         {#each account.contacts as person (person.id)}
           <li>
@@ -95,13 +102,13 @@ const addNote = async (event: SubmitEvent) => {
     </section>
 
     <section class="card">
-      <h2>Notes</h2>
+      <h2><NotePencil size="20" weight="duotone" aria-hidden="true" /> Notes</h2>
       <form onsubmit={addNote}>
         <label class="sr" for="note">Add a note</label>
         <textarea id="note" rows="3" bind:value={body} maxlength={NOTE_MAX} required placeholder="Add a note"></textarea>
         <div class="form-row">
           {#if problem}<span class="problem" role="alert">{problem}</span>{/if}
-          <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Add note'}</button>
+          <button type="submit" disabled={saving}><Plus size="16" weight="bold" aria-hidden="true" /> {saving ? 'Saving...' : 'Add note'}</button>
         </div>
       </form>
       <ul class="notes" role="list">
@@ -164,25 +171,30 @@ const addNote = async (event: SubmitEvent) => {
 }
 
 .card {
-  padding: var(--space-4);
+  padding: var(--space-5);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-panel);
   background: var(--surface);
 }
 
 h2 {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-2);
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-4);
   font-size: var(--text-section);
 }
 
-h2 span {
+h2 :global(svg) {
+  flex: none;
+  color: var(--accent);
+}
+
+.total {
+  margin-left: auto;
   color: var(--ink);
   font-size: var(--text-body);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 ul {
@@ -291,15 +303,18 @@ textarea::placeholder {
 }
 
 button {
-  min-height: 36px;
-  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 16px;
   border: 0;
   border-radius: var(--radius);
   background: var(--accent);
   color: #fff;
   font: inherit;
   font-size: var(--text-ui);
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 

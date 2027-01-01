@@ -1,4 +1,8 @@
 <script lang="ts">
+import CalendarBlank from 'phosphor-svelte/lib/CalendarBlank'
+import Funnel from 'phosphor-svelte/lib/Funnel'
+import SquaresFour from 'phosphor-svelte/lib/SquaresFour'
+
 import type { PageProps } from './$types'
 
 import { getCrm } from '#lib/crm/context.ts'
@@ -24,7 +28,7 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
   <title>Dashboard · Quillfeather CRM</title>
 </svelte:head>
 
-<PageHead title="Dashboard" />
+<PageHead title="Dashboard" icon={SquaresFour} sub="Where the pipeline stands today, and what's about to close." />
 
 <section class="widgets">
   <SurfaceFrame surfaceKey={DASHBOARD_WIDGET.key}>
@@ -39,17 +43,17 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
 </section>
 
 <dl class="summary">
-  <div>
+  <div class="tile" data-widget="open-pipeline">
     <dt>Open pipeline</dt>
     <dd class="figure">{money(openValue)}</dd>
     <dd>{openCount} deals</dd>
   </div>
-  <div>
+  <div class="tile" data-widget="closing-30-days">
     <dt>Closing in 30 days</dt>
     <dd class="figure">{money(data.closingSoon.reduce((sum, deal) => sum + deal.amount, 0))}</dd>
     <dd>{data.closingSoon.length} deals</dd>
   </div>
-  <div>
+  <div class="tile" data-widget="won">
     <dt>Won</dt>
     <dd class="figure">{money(won?.value ?? 0)}</dd>
     <dd>{won?.count ?? 0} deals</dd>
@@ -57,8 +61,8 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
 </dl>
 
 <div class="columns">
-  <section class="panel">
-    <h2>Pipeline by stage</h2>
+  <section class="panel" data-widget="pipeline-by-stage">
+    <h2><Funnel size="20" weight="duotone" aria-hidden="true" /> Pipeline by stage</h2>
     <ul class="bars" role="list">
       {#each open as total (total.stage)}
         <li>
@@ -70,8 +74,8 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
     </ul>
   </section>
 
-  <section class="panel">
-    <h2>Closing in the next 30 days</h2>
+  <section class="panel" data-widget="closing-next-30-days">
+    <h2><CalendarBlank size="20" weight="duotone" aria-hidden="true" /> Closing in the next 30 days</h2>
     <ul class="deals" role="list">
       {#each data.closingSoon as deal (deal.id)}
         <li>
@@ -93,45 +97,29 @@ const widest = $derived(Math.max(1, ...open.map((total) => total.value)))
 </div>
 
 <style>
+.widgets {
+  margin-bottom: var(--space-6);
+}
+
 .summary {
   display: grid;
-  margin: 0 0 var(--space-5);
-  border-block: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
 }
 
-.summary > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-2);
-  padding: 10px 0;
+.tile,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
 }
 
-.summary > div + div {
-  border-top: 1px solid var(--line);
-}
-
-.summary dt {
-  flex-basis: 100%;
-}
-
-@media (min-width: 560px) {
-  .summary {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .summary > div {
-    display: grid;
-    gap: 2px;
-    align-content: start;
-    padding: var(--space-3) var(--space-4) var(--space-3) 0;
-  }
-
-  .summary > div + div {
-    padding-left: var(--space-4);
-    border-top: 0;
-    border-left: 1px solid var(--line);
-  }
+.tile {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  padding: var(--space-4) var(--space-5);
 }
 
 dt,
@@ -143,19 +131,16 @@ dd {
 
 dt {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .figure {
+  margin-top: var(--space-1);
   color: var(--ink);
   font-size: var(--text-figure);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.widgets {
-  margin-bottom: var(--space-6);
+  letter-spacing: -0.02em;
 }
 
 .columns {
@@ -166,15 +151,20 @@ dt {
 }
 
 .panel {
-  padding: var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: var(--space-5);
 }
 
 h2 {
-  margin: 0 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
   font-size: var(--text-section);
+}
+
+h2 :global(svg) {
+  flex: none;
+  color: var(--accent);
 }
 
 ul {
@@ -196,19 +186,22 @@ ul {
 }
 
 .bar {
-  height: 8px;
+  height: 10px;
+  border-radius: 5px;
   background: var(--paper);
+  overflow: hidden;
 }
 
 .bar span {
   display: block;
   height: 100%;
+  border-radius: 5px;
   background: var(--accent);
 }
 
 .value {
   min-width: 8.5ch;
-  font-weight: 500;
+  font-weight: 600;
   text-align: right;
 }
 
@@ -216,6 +209,7 @@ ul {
   display: inline-block;
   min-width: 3ch;
   margin-left: var(--space-1);
+  font-weight: 400;
   text-align: left;
 }
 
@@ -248,7 +242,7 @@ ul {
 }
 
 .deal-side strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .deal-stage {

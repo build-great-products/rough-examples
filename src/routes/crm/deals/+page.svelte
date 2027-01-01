@@ -1,4 +1,7 @@
 <script lang="ts">
+import Handshake from 'phosphor-svelte/lib/Handshake'
+import HourglassMedium from 'phosphor-svelte/lib/HourglassMedium'
+
 import type { Deal, Stage } from '#lib/crm/schema.ts'
 import type { PageProps } from './$types'
 
@@ -45,7 +48,8 @@ const move = async (deal: Deal, stage: Stage) => {
   <title>Deals · Quillfeather CRM</title>
 </svelte:head>
 
-<PageHead title="Deals">
+<PageHead title="Deals" icon={Handshake} sub="Every deal, by stage. You can move the deals you own.">
+
   {#snippet actions()}
     <div class="toggle" role="group" aria-label="Whose deals">
       <a class:on={!data.mine} href="/crm/deals" aria-current={!data.mine ? 'page' : undefined}>Everyone</a>
@@ -72,7 +76,7 @@ const move = async (deal: Deal, stage: Stage) => {
           <p class="amount">{money(deal.amount)}</p>
           <p class="meta">
             {deal.ownerName} · closes {day(deal.expectedCloseDate)}
-            {#if deal.daysInStage > 21}<span class="stuck">{deal.daysInStage} days in stage</span>{/if}
+            {#if deal.daysInStage > 21}<span class="stuck"><HourglassMedium size="14" weight="bold" aria-hidden="true" /> {deal.daysInStage} days in stage</span>{/if}
           </p>
           {#if deal.canEdit}
             <label class="move">
@@ -148,13 +152,13 @@ const move = async (deal: Deal, stage: Stage) => {
 
 h2 {
   --stage-size: var(--text-body);
-  --stage-weight: 600;
+  --stage-weight: 700;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-1) var(--space-2);
-  margin: 0 0 var(--space-1);
+  gap: 2px var(--space-2);
+  margin: 0;
   padding-bottom: 6px;
   border-bottom: 2px solid var(--ink);
   font-size: var(--text-body);
@@ -168,9 +172,9 @@ h2 span {
 
 .deal {
   display: grid;
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-panel);
   background: var(--surface);
 }
 
@@ -198,12 +202,21 @@ h2 span {
 
 .deal .amount {
   margin-top: var(--space-2);
-  font-weight: 600;
+  color: var(--ink);
+  font-size: var(--text-section);
+  font-weight: 700;
 }
 
 .stuck {
-  display: block;
-  color: var(--warn);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--marker-soft);
+  color: var(--ink);
   font-weight: 600;
 }
 

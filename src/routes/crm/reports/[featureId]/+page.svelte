@@ -1,4 +1,6 @@
 <script lang="ts">
+import PencilSimple from 'phosphor-svelte/lib/PencilSimple'
+
 import { page } from '$app/state'
 
 import { getCrm } from '#lib/crm/context.ts'
@@ -31,7 +33,7 @@ const feature = $derived(
       disabled={rough.opening}
       onclick={() => rough.openBuilder(REPORTS.key, feature.id)}
     >
-      Edit in the Builder
+      <PencilSimple size="16" aria-hidden="true" /> Edit in the Builder
     </button>
   </header>
   <SurfaceFrame surfaceKey={REPORTS.key}>
@@ -79,6 +81,9 @@ h1 {
 }
 
 button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 36px;
   padding: 6px 14px;
   border: 1px solid var(--line);
@@ -103,7 +108,7 @@ button:disabled {
   min-width: 0;
   min-height: 400px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-panel);
   background: var(--surface);
   overflow: hidden;
 }

@@ -20,7 +20,7 @@ let { surfaceKey, children }: { surfaceKey: string; children: Snippet } =
   min-width: 0;
   padding: var(--space-5) var(--space-4) var(--space-4);
   border: 1.5px solid var(--rough);
-  border-radius: 10px;
+  border-radius: 16px;
   background: var(--rough-soft);
   transition:
     border-color 160ms ease-out,

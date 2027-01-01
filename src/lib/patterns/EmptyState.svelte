@@ -1,4 +1,6 @@
 <script lang="ts" generics="Key extends string">
+import Lightbulb from 'phosphor-svelte/lib/Lightbulb'
+
 import type { RoughSession } from '#lib/rough/session.svelte.ts'
 
 import BuildButton from './BuildButton.svelte'
@@ -29,7 +31,7 @@ let {
   {:else if !session.settled}
     <p class="muted">Looking for Features...</p>
   {:else}
-    <p class="lead">No Features here yet. You could build:</p>
+    <p class="lead"><Lightbulb size="18" weight="duotone" aria-hidden="true" /> No Features here yet. You could build:</p>
     <ul>
       {#each promptList as idea (idea.label)}
         <li>
@@ -45,16 +47,18 @@ let {
 <style>
 .empty {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   justify-items: start;
-  padding: 16px 18px;
-  border: 1px dashed var(--muted, #6b6860);
-  border-radius: var(--radius, 10px);
-  font-size: 0.875rem;
+  padding: 20px 24px;
+  border: 1px solid var(--line, #d9d6cf);
+  border-radius: var(--radius-panel, 10px);
+  background: var(--surface, #fff);
+  font-size: 0.9375rem;
 }
 
 .compact {
-  padding: 14px;
+  padding: 16px;
+  font-size: 0.875rem;
 }
 
 li {
@@ -71,7 +75,15 @@ p {
 }
 
 .lead {
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.lead :global(svg) {
+  flex: none;
+  color: var(--accent, currentColor);
 }
 
 ul {

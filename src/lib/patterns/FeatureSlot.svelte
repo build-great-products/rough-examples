@@ -78,7 +78,7 @@ h2 {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line, #d9d6cf);
-  border-radius: var(--radius, 10px);
+  border-radius: var(--radius-panel, 10px);
   background: var(--surface, #fff);
 }
 </style>
