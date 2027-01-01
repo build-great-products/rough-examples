@@ -98,6 +98,6 @@ This is a proposal.
 - Data lives in the Worker's memory, seeded with made-up records. It goes back to the seed on each deploy or when the Worker idles, and each collection is capped, since anyone can change it.
 - The server signs a short-lived Rough identity token (RS256, 5 minutes) with a signing key it keeps secret. The browser fetches it from `/api/rough-token`, and the SDK exchanges it for a Rough session.
 - Unlike the demo apps, this site is public, and meant to be found and linked from the docs.
-- Open question: whether visitors can build new Features, which costs Rough credit, or only see and use the published ones.
+- Visitors can build new Features, but only with one cheap model, GPT Luna.
 
 Running it locally will be documented once there's code.
