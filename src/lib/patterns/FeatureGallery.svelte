@@ -1,15 +1,14 @@
 <script lang="ts" generics="Key extends string">
 import type { RoughFeature } from '@roughapp/feature'
 import ImageIcon from 'phosphor-svelte/lib/Image'
-import PencilSimple from 'phosphor-svelte/lib/PencilSimple'
 
 import type { RoughSession } from '#lib/rough/session.svelte.ts'
 
 import EmptyState from './EmptyState.svelte'
 
 // A gallery of one Surface's published Features, from
-// subscribeToRoughFeatures(). Each card shows the Feature's screenshot
-// (640x480 thumbnail, linking to the 1280x960 one) and its owner. The
+// subscribeToRoughFeatures(). Each card links to the Feature's own page and
+// shows its screenshot (the 640x480 thumbnail) and its owner. The
 // screenshot is undefined until Rough captures it after publishing, or if
 // capture fails, so cards have a placeholder. Screenshots show the Feature
 // with sample data, not the user's. owner.name can be undefined for a
@@ -58,33 +57,23 @@ const ownerLabel = (feature: RoughFeature): string => {
     </div>
     <ul class="cards" role="list">
       {#each shown as feature (feature.id)}
-        <li class="card">
-          {#if feature.screenshot}
-            <a class="shot" href={feature.screenshot.url} target="_blank" rel="noopener" title="Full-size screenshot">
-              <img src={feature.screenshot.thumbUrl} alt="" width="640" height="480" loading="lazy">
-            </a>
-          {:else}
-            <div class="shot placeholder" aria-hidden="true">
-              <ImageIcon size="28" weight="duotone" />
-              <span>Screenshot on its way</span>
-            </div>
-          {/if}
-          <div class="meta">
-            <a class="name" href={href(feature)}>{feature.name || 'Untitled Feature'}</a>
-            <span class="owner" class:mine={session.isMine(feature)}>{ownerLabel(feature)}</span>
-          </div>
-          <div class="actions">
-            <a class="open" href={href(feature)}>Open</a>
-            <button
-              type="button"
-              class="edit"
-              disabled={!session.ready || session.opening}
-              onclick={() => session.openBuilder(surfaceKey, feature.id)}
-            >
-              <PencilSimple size="15" aria-hidden="true" />
-              Edit
-            </button>
-          </div>
+        <li>
+          <a class="card" href={href(feature)}>
+            {#if feature.screenshot}
+              <span class="shot">
+                <img src={feature.screenshot.thumbUrl} alt="" width="640" height="480" loading="lazy">
+              </span>
+            {:else}
+              <span class="shot placeholder" aria-hidden="true">
+                <ImageIcon size="28" weight="duotone" />
+                <span>Screenshot on its way</span>
+              </span>
+            {/if}
+            <span class="meta">
+              <span class="name">{feature.name || 'Untitled Feature'}</span>
+              <span class="owner" class:mine={session.isMine(feature)}>{ownerLabel(feature)}</span>
+            </span>
+          </a>
         </li>
       {:else}
         <li class="none">You haven't built any here yet.</li>
@@ -142,13 +131,36 @@ const ownerLabel = (feature: RoughFeature): string => {
   padding: 0;
 }
 
+.cards li {
+  display: grid;
+}
+
 .card {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   overflow: hidden;
   border: 1px solid var(--line, #d9d6cf);
   border-radius: var(--radius-panel, 12px);
   background: var(--surface, #fff);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease-out,
+    box-shadow 160ms ease-out;
+}
+
+.card:hover {
+  border-color: var(--muted, #6b6860);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
+}
+
+.card:hover .name {
+  text-decoration: underline;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent, #1d1d1b);
+  outline-offset: 2px;
 }
 
 .shot {
@@ -176,13 +188,13 @@ const ownerLabel = (feature: RoughFeature): string => {
 .meta {
   display: grid;
   gap: 2px;
-  padding: 12px 14px 4px;
+  align-content: start;
+  padding: 12px 14px 14px;
 }
 
 .name {
   color: var(--ink, #1d1d1b);
   font-weight: 600;
-  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
@@ -194,39 +206,6 @@ const ownerLabel = (feature: RoughFeature): string => {
 .owner.mine {
   color: var(--accent, #3b4cca);
   font-weight: 600;
-}
-
-.actions {
-  display: flex;
-  gap: 8px;
-  padding: 8px 14px 14px;
-}
-
-.open,
-.edit {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 5px 12px;
-  border: 1px solid var(--line, #d9d6cf);
-  border-radius: var(--radius, 8px);
-  background: var(--surface, #fff);
-  color: var(--ink, #1d1d1b);
-  font: inherit;
-  font-size: 0.875rem;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.open:hover,
-.edit:hover:not(:disabled) {
-  border-color: var(--muted, #6b6860);
-}
-
-.edit:disabled {
-  opacity: 0.6;
-  cursor: default;
 }
 
 .none {
