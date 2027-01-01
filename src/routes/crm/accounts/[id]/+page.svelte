@@ -221,7 +221,16 @@ ul {
 
 .contact {
   display: grid;
-  text-align: right;
+  flex-basis: 100%;
+  padding-left: 44px;
+}
+
+@media (min-width: 600px) {
+  .contact {
+    flex-basis: auto;
+    padding-left: 0;
+    text-align: right;
+  }
 }
 
 .avatar {
