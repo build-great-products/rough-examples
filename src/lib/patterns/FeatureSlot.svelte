@@ -61,7 +61,7 @@ header {
 
 h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-section, 1rem);
 }
 
 .features {
@@ -78,7 +78,7 @@ h2 {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line, #d9d6cf);
-  border-radius: 10px;
-  background: #fff;
+  border-radius: var(--radius, 10px);
+  background: var(--surface, #fff);
 }
 </style>

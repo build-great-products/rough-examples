@@ -34,19 +34,28 @@ let {
   min-height: 36px;
   padding: 6px 14px;
   border: 1px solid var(--accent, #3b4cca);
-  border-radius: 8px;
+  border-radius: var(--radius, 8px);
   background: var(--accent, #3b4cca);
   color: #fff;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
 
+.build:hover:not(:disabled) {
+  filter: brightness(0.88);
+}
+
 .build.quiet {
   background: transparent;
   color: var(--accent, #3b4cca);
+}
+
+.build.quiet:hover:not(:disabled) {
+  filter: none;
+  background: var(--accent-soft, #eceefc);
 }
 
 .build:disabled {

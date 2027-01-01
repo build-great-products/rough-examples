@@ -107,21 +107,27 @@ const ownerLabel = (feature: RoughFeature): string => {
   padding: 4px 12px;
   border: 1px solid var(--line, #d9d6cf);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface, #fff);
   color: var(--ink, #1d1d1b);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   cursor: pointer;
 }
 
+.filters button:hover {
+  border-color: var(--muted, #6b6860);
+}
+
 .filters button.on {
-  border-color: var(--ink, #1d1d1b);
-  background: var(--ink, #1d1d1b);
-  color: #fff;
+  border-color: var(--accent, #1d1d1b);
+  background: var(--accent-soft, #ecebe6);
+  color: var(--accent, #1d1d1b);
+  font-weight: 600;
 }
 
 .filters span {
-  opacity: 0.7;
+  margin-left: 2px;
+  font-weight: 400;
 }
 
 .cards {
@@ -137,15 +143,15 @@ const ownerLabel = (feature: RoughFeature): string => {
   grid-template-rows: auto 1fr auto;
   overflow: hidden;
   border: 1px solid var(--line, #d9d6cf);
-  border-radius: 12px;
-  background: #fff;
+  border-radius: var(--radius, 12px);
+  background: var(--surface, #fff);
 }
 
 .shot {
   display: block;
   aspect-ratio: 4 / 3;
   border-bottom: 1px solid var(--line, #d9d6cf);
-  background: #f3f2ee;
+  background: var(--paper, #f3f2ee);
 }
 
 .shot img {
@@ -158,14 +164,7 @@ const ownerLabel = (feature: RoughFeature): string => {
   display: grid;
   place-items: center;
   color: var(--muted, #6b6860);
-  font-size: 0.85rem;
-  background: repeating-linear-gradient(
-    -45deg,
-    #f6f5f1,
-    #f6f5f1 10px,
-    #efede7 10px,
-    #efede7 20px
-  );
+  font-size: 0.875rem;
 }
 
 .meta {
@@ -202,13 +201,23 @@ const ownerLabel = (feature: RoughFeature): string => {
   min-height: 32px;
   padding: 5px 12px;
   border: 1px solid var(--line, #d9d6cf);
-  border-radius: 8px;
-  background: #fff;
+  border-radius: var(--radius, 8px);
+  background: var(--surface, #fff);
   color: var(--ink, #1d1d1b);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   text-decoration: none;
   cursor: pointer;
+}
+
+.open:hover,
+.edit:hover:not(:disabled) {
+  border-color: var(--muted, #6b6860);
+}
+
+.edit:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .none {

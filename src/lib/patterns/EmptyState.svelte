@@ -47,15 +47,23 @@ let {
   display: grid;
   gap: 10px;
   justify-items: start;
-  padding: 18px;
-  border: 1.5px dashed var(--line, #d9d6cf);
-  border-radius: 10px;
-  font-size: 0.9rem;
+  padding: 16px 18px;
+  border: 1px dashed var(--muted, #6b6860);
+  border-radius: var(--radius, 10px);
+  font-size: 0.875rem;
 }
 
 .compact {
   padding: 14px;
-  font-size: 0.85rem;
+}
+
+li {
+  max-width: 70ch;
+}
+
+li strong {
+  color: var(--ink, #1d1d1b);
+  font-weight: 600;
 }
 
 p {
