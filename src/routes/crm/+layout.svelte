@@ -1,6 +1,12 @@
 <script lang="ts">
 import '@fontsource-variable/ibm-plex-sans'
 
+import Buildings from 'phosphor-svelte/lib/Buildings'
+import ChartBar from 'phosphor-svelte/lib/ChartBar'
+import Feather from 'phosphor-svelte/lib/Feather'
+import Handshake from 'phosphor-svelte/lib/Handshake'
+import SquaresFour from 'phosphor-svelte/lib/SquaresFour'
+import type { Component } from 'svelte'
 import { untrack } from 'svelte'
 
 import type { LayoutProps } from './$types'
@@ -32,11 +38,11 @@ setCrm({ client, rough })
 // another visitor.
 $effect(() => client.onChange(() => void invalidateAll()))
 
-const NAV = [
-  { href: '/crm', label: 'Dashboard' },
-  { href: '/crm/deals', label: 'Deals' },
-  { href: '/crm/accounts', label: 'Accounts' },
-  { href: '/crm/reports', label: 'Reports' },
+const NAV: { href: string; label: string; icon: Component }[] = [
+  { href: '/crm', label: 'Dashboard', icon: SquaresFour },
+  { href: '/crm/deals', label: 'Deals', icon: Handshake },
+  { href: '/crm/accounts', label: 'Accounts', icon: Buildings },
+  { href: '/crm/reports', label: 'Reports', icon: ChartBar },
 ]
 
 const active = (href: string): boolean =>
@@ -82,22 +88,20 @@ const toggleOutlines = () => {
     </span>
     <button type="button" class="outline-toggle" aria-pressed={outlines} onclick={toggleOutlines}>
       <span class="switch" aria-hidden="true"></span>
-      Outline<span class="long"> Rough Surfaces</span>
+      <span>Outline{' '}<span class="long">Rough Surfaces</span></span>
     </button>
     <a class="source" href="https://github.com/build-great-products/rough-examples/tree/main/src/lib/crm">Source</a>
   </div>
-  <div class="frame">
-    <aside class="side">
+  <header class="top">
+    <div class="top-inner">
       <a class="brand" href="/crm">
-        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
-          <path class="vane" d="M19.5 3.5c-6.2.6-10.4 4.9-11.3 11.6l3.6-.4c4.6-1.2 7.4-5.6 7.7-11.2Z" />
-          <path class="shaft" d="M19.5 3.5 4.5 20.5" />
-        </svg>
+        <span class="mark"><Feather size="20" weight="fill" aria-hidden="true" /></span>
         Quillfeather
       </a>
       <nav aria-label="CRM">
         {#each NAV as item (item.href)}
           <a class="nav" class:on={active(item.href)} href={item.href} aria-current={active(item.href) ? 'page' : undefined}>
+            <item.icon size="18" weight={active(item.href) ? 'fill' : 'regular'} aria-hidden="true" />
             {item.label}
           </a>
         {/each}
@@ -109,47 +113,47 @@ const toggleOutlines = () => {
           <small>{ROLE_LABELS[data.user.role]}</small>
         </span>
       </div>
-    </aside>
-    <main class="main">
-      {@render children()}
-      <p class="made-up">All companies and people here are made up.</p>
-    </main>
-  </div>
+    </div>
+  </header>
+  <main class="main">
+    {@render children()}
+    <p class="made-up">All companies and people here are made up.</p>
+  </main>
 </div>
 
 <style>
 /*
- * Quillfeather's tokens. Six colours do the work: a bottle-green rail for
- * the app's own chrome, a cool pale ground, white surfaces, ink, hairlines
- * and one green for actions and selection. Amber and red are kept for
- * state (a stuck deal, an error) and never used as decoration. Plum is not
- * Quillfeather's: it marks where Rough Features show. One family,
- * IBM Plex Sans, self-hosted, on a fixed rem scale; figures are tabular so
- * money lines up.
+ * Quillfeather's tokens. Five colours carry the app: a warm near-white
+ * ground, warm ink, warm hairlines, a forest green for the brand and for
+ * actions, and a highlighter yellow for "look here" (where you are, a deal
+ * that's stuck). Red and a deeper green are for errors and wins only.
+ * Plum is not Quillfeather's: it marks where Rough Features show.
+ * One family, IBM Plex Sans, self-hosted, on a fixed rem scale; figures
+ * are tabular so money lines up. Icons are Phosphor, regular weight, with
+ * fill for the current page.
  */
 .crm {
-  --rail: #1f3b35;
-  --rail-ink: #e4ede9;
-  --rail-muted: #a9bdb6;
-  --paper: #f1f3f0;
+  --paper: #fbfaf7;
   --surface: #fff;
-  --ink: #18211e;
-  --muted: #58635f;
-  --line: #d3dad6;
-  --accent: #1d5e4e;
-  --accent-soft: #e1ece7;
-  --warn: #8a5300;
+  --ink: #221e19;
+  --muted: #675f55;
+  --line: #e6e0d6;
+  --accent: #1f5a45;
+  --accent-soft: #e3eee7;
+  --marker: #f7d54e;
+  --marker-soft: #fcefb4;
   --bad: #a3261c;
   --ok: #1d6b3c;
+  --warn: #7a5200;
   --rough: #6a3f8f;
-  --rough-soft: #f6f1f9;
+  --rough-soft: #f7f2fa;
 
   --text-meta: 0.8125rem;
   --text-ui: 0.875rem;
-  --text-body: 0.9375rem;
-  --text-section: 1.0625rem;
-  --text-figure: 1.375rem;
-  --text-title: 1.75rem;
+  --text-body: 1rem;
+  --text-section: 1.125rem;
+  --text-figure: 1.5rem;
+  --text-title: 2.125rem;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -159,7 +163,8 @@ const toggleOutlines = () => {
   --space-6: 32px;
   --space-7: 48px;
 
-  --radius: 6px;
+  --radius: 8px;
+  --radius-panel: 12px;
 
   min-height: 100vh;
   background: var(--paper);
@@ -167,11 +172,11 @@ const toggleOutlines = () => {
   font-family: "IBM Plex Sans Variable", system-ui, sans-serif;
   font-size: var(--text-body);
   font-variant-numeric: tabular-nums;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .crm :global(::selection) {
-  background: #c5ddd3;
+  background: var(--marker-soft);
   color: var(--ink);
 }
 
@@ -187,8 +192,8 @@ const toggleOutlines = () => {
 .crm :global(h1),
 .crm :global(h2),
 .crm :global(h3) {
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .example-bar {
@@ -197,10 +202,13 @@ const toggleOutlines = () => {
   align-items: center;
   gap: var(--space-1) var(--space-4);
   padding: 4px var(--space-4);
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
+  background: var(--ink);
+  color: #d9d2c7;
   font-size: var(--text-meta);
+}
+
+.example-bar :global(:focus-visible) {
+  outline-color: var(--marker);
 }
 
 .where {
@@ -209,7 +217,7 @@ const toggleOutlines = () => {
 }
 
 .example-bar a {
-  color: var(--ink);
+  color: #fff;
   text-decoration: none;
 }
 
@@ -226,13 +234,9 @@ const toggleOutlines = () => {
   border: 0;
   border-radius: 4px;
   background: none;
-  color: var(--ink);
+  color: #fff;
   font: inherit;
   cursor: pointer;
-}
-
-.outline-toggle:hover {
-  color: var(--rough);
 }
 
 .switch {
@@ -240,7 +244,7 @@ const toggleOutlines = () => {
   width: 26px;
   height: 14px;
   border-radius: 7px;
-  background: var(--muted);
+  background: #8c8479;
   transition: background-color 160ms ease-out;
 }
 
@@ -257,7 +261,7 @@ const toggleOutlines = () => {
 }
 
 .outline-toggle[aria-pressed="true"] .switch {
-  background: var(--rough);
+  background: #b08ad0;
 }
 
 .outline-toggle[aria-pressed="true"] .switch::after {
@@ -265,8 +269,124 @@ const toggleOutlines = () => {
 }
 
 .example-bar .source {
-  color: var(--muted);
+  color: #d9d2c7;
   text-decoration: underline;
+}
+
+.top {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.top-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--marker);
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  order: 3;
+  width: 100%;
+  gap: var(--space-2);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav:hover {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.nav.on {
+  background: var(--marker-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.me {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.who {
+  display: grid;
+  line-height: 1.25;
+  font-size: var(--text-meta);
+}
+
+.who strong {
+  font-weight: 600;
+}
+
+.who small {
+  color: var(--muted);
+  font-size: inherit;
+}
+
+.main {
+  min-width: 0;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-7);
+}
+
+.made-up {
+  margin: var(--space-7) 0 0;
+  color: var(--muted);
+  font-size: var(--text-meta);
 }
 
 @media (max-width: 479px) {
@@ -284,171 +404,35 @@ const toggleOutlines = () => {
   }
 }
 
+@media (min-width: 900px) {
+  .top-inner {
+    flex-wrap: nowrap;
+    padding: var(--space-3) var(--space-6);
+  }
+
+  nav {
+    display: flex;
+    order: 0;
+    width: auto;
+    margin: 0 0 0 var(--space-4);
+  }
+
+  .nav {
+    flex-direction: row;
+    gap: 6px;
+    padding: 7px var(--space-3);
+    font-size: var(--text-body);
+  }
+
+  .main {
+    padding: var(--space-7) var(--space-6) var(--space-7);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .switch,
   .switch::after {
     transition: none;
-  }
-}
-
-.frame {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.side {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
-  padding: var(--space-3) var(--space-4) var(--space-2);
-  background: var(--rail);
-  color: var(--rail-ink);
-}
-
-.side :global(:focus-visible) {
-  outline-color: var(--rail-ink);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: #fff;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-.mark {
-  width: 22px;
-  height: 22px;
-}
-
-.vane {
-  fill: #9fc9b8;
-}
-
-.shaft {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-nav {
-  display: flex;
-  order: 3;
-  width: 100%;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin: 0 calc(var(--space-2) * -1);
-}
-
-.nav {
-  padding: var(--space-2);
-  border-radius: var(--radius);
-  color: var(--rail-muted);
-  font-size: var(--text-ui);
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.nav:hover {
-  color: #fff;
-}
-
-.nav.on {
-  background: rgb(255 255 255 / 0.1);
-  color: #fff;
-  font-weight: 600;
-}
-
-.me {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-left: auto;
-}
-
-.avatar {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #9fc9b8;
-  color: var(--rail);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.who {
-  display: grid;
-  line-height: 1.25;
-  font-size: var(--text-meta);
-}
-
-.who strong {
-  font-weight: 600;
-}
-
-.who small {
-  color: var(--rail-muted);
-  font-size: inherit;
-}
-
-.main {
-  min-width: 0;
-  padding: var(--space-5) var(--space-4) var(--space-7);
-}
-
-.made-up {
-  margin: var(--space-6) 0 0;
-  color: var(--muted);
-  font-size: var(--text-meta);
-}
-
-@media (min-width: 900px) {
-  .frame {
-    grid-template-columns: 208px minmax(0, 1fr);
-    min-height: calc(100vh - 31px);
-  }
-
-  .side {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: var(--space-5);
-    padding: var(--space-5) var(--space-3);
-  }
-
-  .brand {
-    padding: 0 var(--space-2);
-  }
-
-  nav {
-    flex-direction: column;
-    order: 0;
-    margin: 0;
-  }
-
-  .nav {
-    padding: 7px var(--space-2);
-    font-size: var(--text-body);
-  }
-
-  .me {
-    margin: auto 0 0;
-    padding: var(--space-3) var(--space-2) 0;
-    border-top: 1px solid rgb(255 255 255 / 0.12);
-  }
-
-  .main {
-    max-width: 1240px;
-    padding: var(--space-6) var(--space-6) var(--space-7);
   }
 }
 </style>
