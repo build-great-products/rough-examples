@@ -4,9 +4,9 @@ This file explains the capabilities the CRM example gives to Rough Features, and
 
 Where things live:
 
-- `src/lib/crm/capabilities.ts`: the seven capabilities
+- `src/lib/crm/capabilities.ts`: the eight capabilities
 - `src/lib/crm/schema.ts`: the shapes and inputs
-- `src/lib/crm/surfaces.ts` and `surface-info.ts`: the three Surfaces
+- `src/lib/crm/surfaces.ts` and `surface-info.ts`: the six Surfaces
 - `src/lib/server/crm/api.ts`: the API and the permission checks
 
 ## What the CRM models
@@ -45,7 +45,7 @@ The app's own pages and the capabilities call the same API functions. So there i
 
 ## The capabilities
 
-There are seven: three Queries, two Subscriptions and two Mutations. A Query reads a snapshot. A Subscription is a value that stays current, and is sent as soon as a Feature subscribes. A Mutation is a write. Each one has an id, a description, Zod input and output schemas, and an outputSample.
+There are eight: three Queries, two Subscriptions and three Mutations. A Query reads a snapshot. A Subscription is a value that stays current, and is sent as soon as a Feature subscribes. A Mutation does something. Two of them write data, and the third, `openAccount`, takes the user to another page and changes no data. Each one has an id, a description, Zod input and output schemas, and an outputSample.
 
 **1. `listDeals({ stage, ownerId, closingBefore })`, a Query**
 
@@ -98,9 +98,17 @@ The body is 1 to 1000 characters. The note is added as the signed-in user. There
 - Notes are internal. Customers never see them, which is part of why this write is safe to give a Feature.
 - In this demo notes are capped at 20 per account and 200 in all, because anyone on the internet can add them. That's a rule for a public demo, not for a CRM.
 
-## The three Surfaces
+**8. `openAccount({ accountId })`, a Mutation**
 
-A Surface is a place in the app where Features go. Each one has its own key and its own list of capabilities. The list is the main design choice: a Surface gets what fits the space, and nothing more.
+Takes the user to that account's page in the CRM. Returns the account's id and name.
+
+- A Feature runs in a sandboxed iframe. The sandbox doesn't let it navigate the app's tab, not even after a click, and the Rough SDK has no navigation call. So the Feature asks the app, and the app goes there with its own router (SvelteKit's `goto()`).
+- Before it moves, the app reads the account through the same API as everything else. So an id the user can't see is refused.
+- It changes no data. It's a Mutation because it does something, rather than reading something.
+
+## The six Surfaces
+
+A Surface is a place in the app where Features go. Each one has its own key and its own list of capabilities. The list is the main design choice: a Surface gets what fits the space, and nothing more. Every page in the CRM is made of Rough Features, so there is a Surface for each place they go.
 
 **Account panel (`crm-account-panel`)**
 
@@ -108,17 +116,35 @@ A Surface is a place in the app where Features go. Each one has its own key and 
 - Capabilities: `watchCurrentAccount`, `moveDealStage`, `addNote`.
 - Why: the panel is about one record. So it gets the current record and the two writes, and it doesn't get the lists.
 
+**Account page (`crm-account-page`)**
+
+- Where: the main body of the account page, next to the panel.
+- Capabilities: `watchCurrentAccount`, `getAccount`, `listDeals`, `addNote`.
+- Why: it shows the whole account (details, contacts, deals, notes) and lets you add a note. The panel stays its own Surface and isn't folded into this one. The panel is a narrow side slot for small extras, and it already has a Feature on it. The main body is the full record.
+
 **Dashboard widget (`crm-dashboard-widget`)**
 
-- Where: small tiles on the dashboard.
+- Where: small tiles on the dashboard. The whole dashboard is this Surface.
 - Capabilities: `watchPipelineTotals`, `listDeals`.
 - Why: it's read only, and the list is short on purpose. Full-page reports shouldn't end up in a space meant for a number or a short list.
+
+**Accounts (`crm-accounts`)**
+
+- Where: the Accounts page, full width.
+- Capabilities: `listAccounts`, `getAccount`, `listDeals`, `openAccount`.
+- Why: it's the list of accounts, so it gets the account reads and the deals. It gets `openAccount` so a row can take you to that account's page. It gets no writes.
+
+**Deals (`crm-deals`)**
+
+- Where: the Deals page, full width. For example, a board with a column per stage.
+- Capabilities: `listDeals`, `watchPipelineTotals`, `moveDealStage`, `openAccount`.
+- Why: moving a deal to another stage is the main thing people do there. So it gets that write and nothing else. It doesn't get notes.
 
 **Reports (`crm-reports`)**
 
 - Where: a full page for each Feature, reached from the gallery on the Reports page.
-- Capabilities: `listDeals`, `listAccounts`, `getAccount`, `watchPipelineTotals`, `moveDealStage`, `addNote`.
-- Why: a full page has the room, so it gets all the reads, the pipeline Subscription and both writes. It doesn't get `watchCurrentAccount`, because no account is open on that page.
+- Capabilities: `listDeals`, `listAccounts`, `getAccount`, `watchPipelineTotals`, `moveDealStage`, `addNote`, `openAccount`.
+- Why: a full page has the room, so it gets all the reads, the pipeline Subscription, both writes and `openAccount`. It doesn't get `watchCurrentAccount`, because no account is open on that page.
 
 Each Surface also has a promptList of three suggested prompts. The Builder shows them as buttons, and the app's own empty states show the same ideas.
 
@@ -148,6 +174,7 @@ Each capability has an outputSample of made-up records. The Builder previews and
 - a deal that has been stuck for 34 days
 - an account with no notes (`lastActivityAt` null)
 - an account with no open deals
+- two deals that close within 30 days, with dates worked out from today's date when the page loads, so a "closing soon" Feature never previews empty
 
 If the sample only has tidy records, the Feature will only handle tidy records.
 

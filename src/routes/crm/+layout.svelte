@@ -11,7 +11,7 @@ import { untrack } from 'svelte'
 
 import type { LayoutProps } from './$types'
 
-import { invalidateAll } from '$app/navigation'
+import { goto, invalidateAll } from '$app/navigation'
 import { page } from '$app/state'
 
 import { createCrmClient } from '#lib/crm/client.ts'
@@ -29,7 +29,7 @@ const rough = untrack(
   () =>
     new RoughSession(data.rough, SURFACE_KEYS, async () => {
       const { createCrmSurfaces } = await import('#lib/crm/surfaces.ts')
-      return createCrmSurfaces(client)
+      return createCrmSurfaces(client, (path) => goto(path))
     }),
 )
 setCrm({ client, rough })

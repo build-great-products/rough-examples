@@ -8,11 +8,15 @@ import type { PageProps } from './$types'
 import { getCrm } from '#lib/crm/context.ts'
 import { day, money } from '#lib/crm/format.ts'
 import { STAGE_LABELS, STAGES } from '#lib/crm/schema.ts'
+import { DEALS } from '#lib/crm/surface-info.ts'
 import PageHead from '#lib/crm/ui/PageHead.svelte'
 import StageChip from '#lib/crm/ui/StageChip.svelte'
+import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
+import BuildButton from '#lib/patterns/BuildButton.svelte'
+import FeatureSlot from '#lib/patterns/FeatureSlot.svelte'
 
 let { data }: PageProps = $props()
-const { client } = getCrm()
+const { client, rough } = getCrm()
 
 const columns = $derived(
   STAGES.map((stage) => {
@@ -51,12 +55,17 @@ const move = async (deal: Deal, stage: Stage) => {
 <PageHead title="Deals" icon={Handshake}>
 
   {#snippet actions()}
+    <BuildButton session={rough} surfaceKey={DEALS.key} />
     <div class="toggle" role="group" aria-label="Whose deals">
       <a class:on={!data.mine} href="/crm/deals" aria-current={!data.mine ? 'page' : undefined}>Everyone</a>
       <a class:on={data.mine} href="/crm/deals?owner=me" aria-current={data.mine ? 'page' : undefined}>Mine</a>
     </div>
   {/snippet}
 </PageHead>
+
+<SurfaceFrame surfaceKey={DEALS.key}>
+  <FeatureSlot session={rough} surfaceKey={DEALS.key} promptList={DEALS.promptList} />
+</SurfaceFrame>
 
 {#if problem}
   <p class="problem" role="alert">{problem}</p>

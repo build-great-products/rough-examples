@@ -84,9 +84,83 @@ const REPORTS = {
   ],
 } as const satisfies SurfaceInfo
 
+const ACCOUNTS = {
+  key: 'crm-accounts',
+  name: 'Accounts',
+  description:
+    "The Accounts page of a CRM, full width: the businesses the team sells to. Features here list and explore accounts. Rows can take the user to an account's page with openAccount. Read only.",
+  promptList: [
+    {
+      label: 'Accounts table',
+      prompt:
+        'A table of all accounts with industry, city, owner and open deal value, where clicking a row opens the account.',
+    },
+    {
+      label: 'Gone quiet',
+      prompt:
+        'List my accounts with no note in the last 30 days, longest quiet first, and open the account when I click one.',
+    },
+    {
+      label: 'No open deals',
+      prompt: 'Show the accounts that have no open deals, grouped by industry.',
+    },
+  ],
+} as const satisfies SurfaceInfo
+
+const DEALS = {
+  key: 'crm-deals',
+  name: 'Deals',
+  description:
+    "The Deals page of a CRM, full width: every deal, for example as a board with a column per stage. Features here can move a deal to another stage (check canEdit) and take the user to a deal's account with openAccount.",
+  promptList: [
+    {
+      label: 'Pipeline board',
+      prompt:
+        'A board with a column for each stage and the total at the top of each column, with buttons to move my deals to another stage.',
+    },
+    {
+      label: 'My deals',
+      prompt:
+        'List my open deals by close date, with a button on each one to move it to the next stage.',
+    },
+    {
+      label: 'Closing soon',
+      prompt:
+        'Show the deals closing in the next 30 days, soonest first, and open the account when I click one.',
+    },
+  ],
+} as const satisfies SurfaceInfo
+
+const ACCOUNT_PAGE = {
+  key: 'crm-account-page',
+  name: 'Account page',
+  description:
+    'The main body of the account page in a CRM, about 700px wide, beside a narrow panel. Features here show the account the user has open: its details, contacts, deals and notes, and can add a note. Get the account from watchCurrentAccount.',
+  promptList: [
+    {
+      label: 'Account overview',
+      prompt:
+        "Show this account's details, contacts, open deals and latest notes, with a form to add a note.",
+    },
+    {
+      label: 'Deal history',
+      prompt:
+        'List every deal for this account, including won and lost, with its amount and stage.',
+    },
+    {
+      label: 'Notes timeline',
+      prompt:
+        "Show this account's latest notes as a timeline, with a box at the top to add a new one.",
+    },
+  ],
+} as const satisfies SurfaceInfo
+
 const SURFACE_KEYS = [
   ACCOUNT_PANEL.key,
+  ACCOUNT_PAGE.key,
+  ACCOUNTS.key,
   DASHBOARD_WIDGET.key,
+  DEALS.key,
   REPORTS.key,
 ] as const
 
@@ -94,4 +168,12 @@ type SurfaceKey = (typeof SURFACE_KEYS)[number]
 
 export type { SurfaceInfo, SurfaceKey }
 
-export { ACCOUNT_PANEL, DASHBOARD_WIDGET, REPORTS, SURFACE_KEYS }
+export {
+  ACCOUNT_PAGE,
+  ACCOUNT_PANEL,
+  ACCOUNTS,
+  DASHBOARD_WIDGET,
+  DEALS,
+  REPORTS,
+  SURFACE_KEYS,
+}

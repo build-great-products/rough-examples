@@ -13,6 +13,7 @@ import {
   ListDealsInput,
   MoveDealStageInput,
   NoteSchema,
+  OpenedAccountSchema,
   PipelineInput,
   StageTotalSchema,
 } from './schema.ts'
@@ -93,10 +94,42 @@ const follow = async <T>(
   }
 }
 
+// A date this many days from now (YYYY-MM-DD). Samples are built when the
+// page loads, so deals "closing soon" stay soon whenever a Feature is
+// previewed or its screenshot taken.
+const inDays = (days: number): string =>
+  new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10)
+
 // Made-up records for Builder previews and Feature screenshots. Enough
 // variety to design against: every open stage, a deal the user can't move,
-// one stuck for weeks, one closing soon.
+// one stuck for weeks, two closing within 30 days.
 const SAMPLE_DEALS: Deal[] = [
+  {
+    id: 'deal_s7',
+    name: 'Court booking app',
+    accountId: 'acc_s4',
+    accountName: 'Kestrel Court Tennis',
+    amount: 12600,
+    stage: 'negotiation',
+    ownerId: 'usr_s1',
+    ownerName: 'Robin Vale',
+    expectedCloseDate: inDays(6),
+    daysInStage: 9,
+    canEdit: true,
+  },
+  {
+    id: 'deal_s8',
+    name: 'Coaching sessions',
+    accountId: 'acc_s4',
+    accountName: 'Kestrel Court Tennis',
+    amount: 7800,
+    stage: 'proposal',
+    ownerId: 'usr_s2',
+    ownerName: 'Casey Ford',
+    expectedCloseDate: inDays(19),
+    daysInStage: 5,
+    canEdit: false,
+  },
   {
     id: 'deal_s1',
     name: 'Front desk rollout',
@@ -215,7 +248,13 @@ const SAMPLE_TOTALS: StageTotal[] = [
   { stage: 'lost', count: 3, value: 14100 },
 ]
 
-const createCapabilities = (client: CrmClient) => {
+// `openPage` takes the app to one of its own pages. A Feature runs in a
+// sandboxed iframe that can't navigate the app's tab, so openAccount asks
+// the app to do it; the layout passes SvelteKit's goto().
+const createCapabilities = (
+  client: CrmClient,
+  openPage: (path: string) => Promise<void> = async () => {},
+) => {
   const listDeals: QuerySpec<
     typeof ListDealsInput,
     z.ZodArray<typeof DealSchema>
@@ -275,6 +314,17 @@ const createCapabilities = (client: CrmClient) => {
         openDealCount: 0,
         openDealValue: 0,
         lastActivityAt: '2026-11-02T09:00:00.000Z',
+      },
+      {
+        id: 'acc_s4',
+        name: 'Kestrel Court Tennis',
+        industry: 'Sports',
+        city: 'Boise',
+        ownerId: 'usr_s1',
+        ownerName: 'Robin Vale',
+        openDealCount: 2,
+        openDealValue: 20400,
+        lastActivityAt: '2027-02-18T14:00:00.000Z',
       },
     ],
     implementation: (input) => client.listAccounts(input),
@@ -374,6 +424,26 @@ const createCapabilities = (client: CrmClient) => {
     implementation: (input) => client.addNote(input),
   }
 
+  const openAccount: QuerySpec<
+    typeof AccountIdInput,
+    typeof OpenedAccountSchema
+  > = {
+    kind: 'mutation',
+    id: 'openAccount',
+    name: 'Open an account page',
+    description:
+      "Takes the user to an account's page in the CRM, for example when they click an account in a list. Returns the account's id and name.",
+    inputSchema: AccountIdInput,
+    outputSchema: OpenedAccountSchema,
+    outputSample: { id: 'acc_s1', name: 'Alder Street Dance' },
+    implementation: async ({ accountId }) => {
+      // Reading it first checks the account exists and the user may see it.
+      const account = await client.getAccount(accountId)
+      await openPage(`/crm/accounts/${encodeURIComponent(account.id)}`)
+      return { id: account.id, name: account.name }
+    },
+  }
+
   return {
     listDeals,
     listAccounts,
@@ -382,6 +452,7 @@ const createCapabilities = (client: CrmClient) => {
     watchCurrentAccount,
     moveDealStage,
     addNote,
+    openAccount,
   }
 }
 

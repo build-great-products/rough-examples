@@ -10,7 +10,7 @@ import type { PageProps } from './$types'
 import { getCrm } from '#lib/crm/context.ts'
 import { day, initials, money } from '#lib/crm/format.ts'
 import { NOTE_MAX } from '#lib/crm/schema.ts'
-import { ACCOUNT_PANEL } from '#lib/crm/surface-info.ts'
+import { ACCOUNT_PAGE, ACCOUNT_PANEL } from '#lib/crm/surface-info.ts'
 import PageHead from '#lib/crm/ui/PageHead.svelte'
 import StageChip from '#lib/crm/ui/StageChip.svelte'
 import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
@@ -64,6 +64,9 @@ const addNote = async (event: SubmitEvent) => {
 
 <div class="layout">
   <div class="main">
+    <SurfaceFrame surfaceKey={ACCOUNT_PAGE.key}>
+      <FeatureSlot session={rough} surfaceKey={ACCOUNT_PAGE.key} promptList={ACCOUNT_PAGE.promptList} />
+    </SurfaceFrame>
     <section class="card">
       <h2><Handshake size="20" weight="duotone" aria-hidden="true" /> Open deals <span class="total">{money(openValue)}</span></h2>
       <ul class="rows" role="list">

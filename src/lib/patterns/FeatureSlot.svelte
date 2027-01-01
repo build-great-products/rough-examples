@@ -4,10 +4,12 @@ import type { RoughSession } from '#lib/rough/session.svelte.ts'
 import BuildButton from './BuildButton.svelte'
 import EmptyState from './EmptyState.svelte'
 
-// A place on a page for one Surface's Features: a record panel or a
-// dashboard widget. Mounts every published Feature with
-// mountRoughFeature(); each keeps the SDK's edit control, which reopens
-// that Feature in the Builder. With none yet, shows the empty state.
+// A place on a page for one Surface's Features: a record panel, a
+// dashboard widget or a page's main body. Mounts every published Feature
+// with mountRoughFeature(); each keeps the SDK's edit control, which
+// reopens that Feature in the Builder. With none yet, shows the empty
+// state. Without a title there is no header: a page whose body is the
+// Surface puts its build button in the page head instead.
 
 let {
   session,
@@ -18,7 +20,7 @@ let {
 }: {
   session: RoughSession<Key>
   surfaceKey: Key
-  title: string
+  title?: string
   promptList: readonly { label: string; prompt: string }[]
   layout?: 'stack' | 'grid'
 } = $props()
@@ -27,14 +29,16 @@ const features = $derived(session.features[surfaceKey] ?? [])
 </script>
 
 <section class="slot" aria-label={title} data-rough-status={session.status}>
-  <header>
-    <h2>{title}</h2>
-    {#if features.length > 0}
-      <BuildButton {session} {surfaceKey} label="Add" quiet />
-    {/if}
-  </header>
+  {#if title}
+    <header>
+      <h2>{title}</h2>
+      {#if features.length > 0}
+        <BuildButton {session} {surfaceKey} label="Add" quiet />
+      {/if}
+    </header>
+  {/if}
   {#if features.length === 0}
-    <EmptyState {session} {surfaceKey} {promptList} compact={layout === 'stack'} />
+    <EmptyState {session} {surfaceKey} {promptList} compact={layout === 'stack' && title !== undefined} />
   {:else if session.ready}
     <div class="features" class:grid={layout === 'grid'}>
       {#each features as feature (feature.id)}

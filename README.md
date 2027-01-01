@@ -27,7 +27,14 @@ A small CRM for an invented company, Quillfeather, which sells booking software 
 - Reads: `listDeals` (filter by stage, owner and close date), `listAccounts` (filter by owner and industry) and `getAccount` (one account with its contacts, open deals and five newest notes). `listAccounts` wasn't in the original plan. Without it a Feature could only find accounts through their deals, and "accounts that have gone quiet" or "accounts with no open deals" are common things to ask for.
 - Subscriptions: `watchPipelineTotals` (count and value per stage, updated when anyone changes a deal) and `watchCurrentAccount` (the account the user has open, or null).
 - Writes: `moveDealStage` and `addNote`. Only a deal's owner or a sales manager can move it, and viewers can't add notes. The server checks both on every call.
-- Surfaces: an account panel (`crm-account-panel`) that gets the current account and the two writes, a dashboard widget (`crm-dashboard-widget`) that gets the pipeline totals and the deal list, read only, and a full Reports page (`crm-reports`) that gets all the reads, the pipeline Subscription and both writes.
+- Navigation: `openAccount` takes the user to an account's page. A Feature runs in a sandboxed iframe and can't navigate the app's tab, so it asks the app, and the app goes there with its own router. The app reads the account first, so an id the user can't see is refused. It changes no data.
+- Surfaces: six, each with its own key and its own short list of capabilities.
+  - an account panel (`crm-account-panel`) that gets the current account and the two writes
+  - an account page (`crm-account-page`) that gets the current account, `getAccount`, the deal list and `addNote`
+  - a dashboard widget (`crm-dashboard-widget`) that gets the pipeline totals and the deal list, read only
+  - an Accounts page (`crm-accounts`) that gets the account reads, the deal list and `openAccount`, with no writes
+  - a Deals page (`crm-deals`) that gets the deal list, the pipeline totals, `moveDealStage` and `openAccount`
+  - a full Reports page (`crm-reports`) that gets all the reads, the pipeline Subscription, both writes and `openAccount`
 - Left out: deleting or merging accounts and contacts, bulk import, editing deal amounts, creating deals, changing a deal's owner, and emailing a contact. They are hard to undo, change reported numbers, or reach a customer. Contact email and phone are left out of the data too.
 - Teaches:
   - giving each Surface its own short list of capabilities

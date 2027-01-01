@@ -156,6 +156,9 @@ type PipelineInput = z.infer<typeof PipelineInput>
 
 const AccountIdInput = z.object({ accountId: z.string().max(40) })
 
+// What openAccount answers: the account the app went to.
+const OpenedAccountSchema = z.object({ id: z.string(), name: z.string() })
+
 const MoveDealStageInput = z.object({
   dealId: z.string().max(40),
   stage: StageSchema,
@@ -194,6 +197,7 @@ export {
   NOTE_MAX,
   NoteSchema,
   OPEN_STAGES,
+  OpenedAccountSchema,
   PipelineInput,
   STAGE_LABELS,
   STAGES,

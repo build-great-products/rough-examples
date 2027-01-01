@@ -3,17 +3,31 @@ import Buildings from 'phosphor-svelte/lib/Buildings'
 
 import type { PageProps } from './$types'
 
+import { getCrm } from '#lib/crm/context.ts'
 import { day, money } from '#lib/crm/format.ts'
+import { ACCOUNTS } from '#lib/crm/surface-info.ts'
 import PageHead from '#lib/crm/ui/PageHead.svelte'
+import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
+import BuildButton from '#lib/patterns/BuildButton.svelte'
+import FeatureSlot from '#lib/patterns/FeatureSlot.svelte'
 
 let { data }: PageProps = $props()
+const { rough } = getCrm()
 </script>
 
 <svelte:head>
   <title>Accounts · Quillfeather CRM</title>
 </svelte:head>
 
-<PageHead title="Accounts" icon={Buildings} />
+<PageHead title="Accounts" icon={Buildings}>
+  {#snippet actions()}
+    <BuildButton session={rough} surfaceKey={ACCOUNTS.key} />
+  {/snippet}
+</PageHead>
+
+<SurfaceFrame surfaceKey={ACCOUNTS.key}>
+  <FeatureSlot session={rough} surfaceKey={ACCOUNTS.key} promptList={ACCOUNTS.promptList} />
+</SurfaceFrame>
 
 <div class="table-wrap">
   <table>
