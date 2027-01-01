@@ -1,0 +1,10 @@
+# Local values for `just dev` (wrangler dev). Copy to .dev.vars. Without the
+# Rough values the apps work, and their Surfaces say Rough is not set up.
+
+ROUGH_GATEWAY_ORIGIN=https://gateway.rough.app
+# The signing key's ID (kid) and its PKCS#8 private key PEM, on one line with
+# \n for the line breaks. On the Worker the private key is a secret.
+ROUGH_SIGNING_KEY_ID=
+ROUGH_SIGNING_PRIVATE_KEY_PEM=
+# One Rough project per app: ROUGH_PROJECT_ID_<SLUG>, the project's public ID.
+ROUGH_PROJECT_ID_CRM=

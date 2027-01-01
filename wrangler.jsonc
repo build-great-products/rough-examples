@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rough-examples",
+  // Written by adapter-cloudflare. Build with `just build`.
+  "main": ".svelte-kit/cloudflare/_worker.js",
+  "compatibility_date": "2026-08-20",
+  // SvelteKit 3 keeps the request in AsyncLocalStorage.
+  "compatibility_flags": ["nodejs_als"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".svelte-kit/cloudflare"
+  },
+  "routes": [{ "pattern": "examples.rough.app", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "dev": { "host": "localhost" },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    // The Rough gateway the browser SDK talks to.
+    "ROUGH_GATEWAY_ORIGIN": "https://gateway.rough.app",
+    // The ID of the signing key that signs the identity tokens (not a
+    // secret: Rough looks the public key up by it). Its private key is the
+    // secret ROUGH_SIGNING_PRIVATE_KEY_PEM.
+    "ROUGH_SIGNING_KEY_ID": "",
+    // One Rough project per example app: ROUGH_PROJECT_ID_<SLUG>, the
+    // project's public ID. An app whose project ID is empty shows without
+    // Rough.
+    "ROUGH_PROJECT_ID_CRM": ""
+  }
+  // Secret (wrangler secret put): ROUGH_SIGNING_PRIVATE_KEY_PEM, the signing
+  // key's PKCS#8 PEM (escaped \n line breaks are fine). Local values, which
+  // override these vars, go in .dev.vars.
+}

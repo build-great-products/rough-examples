@@ -1,0 +1,17 @@
+packages:
+  - .
+
+# Same supply-chain guard as rough.app: only install releases at least three
+# days old.
+minimumReleaseAge: 4320
+# Our own SDK is exempt: we want its fixes the day they ship.
+minimumReleaseAgeExclude:
+  - '@roughapp/feature'
+
+blockExoticSubdeps: true
+
+allowBuilds:
+  esbuild: true
+  '@biomejs/biome': true
+  workerd: true
+  sharp: false

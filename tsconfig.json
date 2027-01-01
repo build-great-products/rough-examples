@@ -1,0 +1,21 @@
+{
+  "extends": "$app/tsconfig",
+  "include": [
+    "./vite.config.ts",
+    "./vitest.config.ts",
+    "./scripts/**/*.ts",
+    "./src/**/*.js",
+    "./src/**/*.ts",
+    "./src/**/*.svelte"
+  ],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "types": ["$app/types", "./worker-configuration.d.ts", "node"]
+  }
+}

@@ -1,0 +1,84 @@
+<script lang="ts" generics="Key extends string">
+import type { RoughSession } from '#lib/rough/session.svelte.ts'
+
+import BuildButton from './BuildButton.svelte'
+import EmptyState from './EmptyState.svelte'
+
+// A place on a page for one Surface's Features: a record panel or a
+// dashboard widget. Mounts every published Feature with
+// mountRoughFeature(); each keeps the SDK's edit control, which reopens
+// that Feature in the Builder. With none yet, shows the empty state.
+
+let {
+  session,
+  surfaceKey,
+  title,
+  promptList,
+  layout = 'stack',
+}: {
+  session: RoughSession<Key>
+  surfaceKey: Key
+  title: string
+  promptList: readonly { label: string; prompt: string }[]
+  layout?: 'stack' | 'grid'
+} = $props()
+
+const features = $derived(session.features[surfaceKey] ?? [])
+</script>
+
+<section class="slot" aria-label={title} data-rough-status={session.status}>
+  <header>
+    <h2>{title}</h2>
+    {#if features.length > 0}
+      <BuildButton {session} {surfaceKey} label="Add" quiet />
+    {/if}
+  </header>
+  {#if features.length === 0}
+    <EmptyState {session} {surfaceKey} {promptList} compact={layout === 'stack'} />
+  {:else if session.ready}
+    <div class="features" class:grid={layout === 'grid'}>
+      {#each features as feature (feature.id)}
+        <div class="feature" {@attach session.mount(surfaceKey, feature.id)}></div>
+      {/each}
+    </div>
+  {/if}
+</section>
+
+<style>
+.slot {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.features {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+}
+
+.feature {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line, #d9d6cf);
+  border-radius: 10px;
+  background: #fff;
+}
+</style>

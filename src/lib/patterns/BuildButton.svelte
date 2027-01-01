@@ -1,0 +1,56 @@
+<script lang="ts" generics="Key extends string">
+import type { RoughSession } from '#lib/rough/session.svelte.ts'
+
+// Our own button to open the Builder: creates a draft on the Surface (or
+// reuses the last one) and opens the full-screen Builder on it.
+
+let {
+  session,
+  surfaceKey,
+  label = 'Build a Feature',
+  quiet = false,
+}: {
+  session: RoughSession<Key>
+  surfaceKey: Key
+  label?: string
+  quiet?: boolean
+} = $props()
+</script>
+
+{#if session.status !== 'unconfigured'}
+  <button
+    type="button"
+    class="build"
+    class:quiet
+    disabled={!session.ready || session.opening}
+    onclick={() => session.openBuilder(surfaceKey)}
+  >
+    {session.opening ? 'Opening...' : label}
+  </button>
+{/if}
+
+<style>
+.build {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent, #3b4cca);
+  border-radius: 8px;
+  background: var(--accent, #3b4cca);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.build.quiet {
+  background: transparent;
+  color: var(--accent, #3b4cca);
+}
+
+.build:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+</style>

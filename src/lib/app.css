@@ -1,0 +1,100 @@
+/*
+ * The one global stylesheet. A neutral reset (the same one rough.app's demos
+ * were built on: Andy Bell's "A (more) Modern CSS Reset", with no body
+ * margin) and the plain demos' tokens. Element styles live in the component
+ * that renders them, and a demo with its own look (Cairn) sets its own
+ * tokens, font and colours on its root, so nothing here restyles it.
+ */
+
+:root {
+  --ink: #1d1d1b;
+  --paper: #fbfaf7;
+  --line: #d9d6cf;
+  --muted: #6b6860;
+  --ok: #1f7a3a;
+  --bad: #b3261e;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin-block-end: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+:target {
+  scroll-margin-block: 5ex;
+}
