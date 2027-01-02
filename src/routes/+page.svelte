@@ -1,5 +1,5 @@
 <script lang="ts">
-import { HOME_CRM_CARD, HOME_INTRO } from '#lib/copy.ts'
+import { HOME_CRM_CARD, HOME_HR_CARD, HOME_INTRO } from '#lib/copy.ts'
 
 const REPO = 'https://github.com/build-great-products/rough-examples'
 </script>
@@ -23,6 +23,15 @@ const REPO = 'https://github.com/build-great-products/rough-examples'
         <a class="primary" href="/crm">Open the CRM</a>
         <a href="{REPO}/blob/main/src/lib/crm/CAPABILITIES.md">CAPABILITIES.md</a>
         <a href="{REPO}/tree/main/src/lib/crm">Source</a>
+      </p>
+    </li>
+    <li class="app">
+      <h2><a href="/hr">HR</a></h2>
+      <p>{HOME_HR_CARD}</p>
+      <p class="links">
+        <a class="primary" href="/hr">Open the HR app</a>
+        <a href="{REPO}/blob/main/src/lib/hr/CAPABILITIES.md">CAPABILITIES.md</a>
+        <a href="{REPO}/tree/main/src/lib/hr">Source</a>
       </p>
     </li>
     <li class="app soon">

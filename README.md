@@ -1,6 +1,6 @@
 # Rough examples
 
-Example apps that show how to add Rough to a SaaS product. Each is a small version of a familiar kind of app, with its own small API and Rough Features built in. The CRM is built and live at https://examples.rough.app. The helpdesk and the project tracker aren't built yet, so for those two this README is still the plan. The apps will run at examples.rough.app, and the Rough docs will link to them.
+Example apps that show how to add Rough to a SaaS product. Each is a small version of a familiar kind of app, with its own small API and Rough Features built in. The CRM and the HR app are built and live at https://examples.rough.app. The helpdesk and the project tracker aren't built yet, so for those two this README is still the plan. The apps will run at examples.rough.app, and the Rough docs will link to them.
 
 The focus is what is specific to Rough: which capabilities to give Features, how to show Features in your UI, and how to use the metadata Rough gives you (screenshots, owners). Not languages or frameworks: an agent can translate code between those easily. What it needs is good examples of the design choices. Agents are a main reader, so each app will keep its capability choices and the reasons for them in one place an agent can read.
 
@@ -16,7 +16,7 @@ A Rough Feature can only do what the capabilities on its Surface let it do. A go
 - Each capability has an `outputSample` of made-up records with enough variety to design against, like an assigned and an unassigned ticket. Builder previews and Feature screenshots use these samples, not live data.
 - Keep capability ids and result shapes stable once Features use them. Add new capabilities rather than changing old ones.
 
-## The three apps
+## The four apps
 
 Each app models a popular kind of SaaS app: the reads that fit what its users ask, a few safe writes, and what is left out on purpose.
 
@@ -46,6 +46,47 @@ A small CRM for an invented company, Quillfeather, which sells booking software 
   - showing Features in a gallery with their screenshots and owners
 
 The full reasoning for each choice is in `src/lib/crm/CAPABILITIES.md`.
+
+### HR
+
+The HR app shows a pattern the CRM doesn't have: Features that check a form as the user fills it in. The leave request form and the timesheet form are the app's own: the app draws them, keeps their state and sends them. Beside each form is a Surface. Its Features get the draft through a Subscription and show checks or warnings as the user types, like a balance going below zero, teammates already away on the same dates, too little rest between shifts, or overtime. Features can read the draft but can't change or send it.
+
+The company is Brambleway, an invented company that runs three cafe kitchens: Harbour Street, Millbrook and Quarry Lane. It has 16 people in three roles: staff, managers (each looks after one site's team) and HR (looks after everyone). Leave is annual, personal or unpaid, and casual staff get no paid leave. Every visitor is signed in as Noa Fairbairn, the head chef who manages Harbour Street. The data goes back to the seed on each deploy, when the Worker idles, and at the start of each day. We picked HR because many teams adding Rough make HR software (leave, timesheets, rostering, people records), so this app looks like the products they make.
+
+- Reads: `listLeaveRequests({ status, employeeId, from, to })` returns the requests the user may see, each with `balanceAfter`, `teammatesAway` and `canDecide`. Its `employeeId` takes "me". `listWhoIsAway({ from, to, siteId })` returns who is away and when, never why.
+- Subscriptions:
+  - `watchDraftLeaveRequest`: the leave form so far, with working days, days of notice, the balance now, pending and after, and teammates away.
+  - `watchDraftShift`: the shift so far, with paid hours, late hours, rest since the last shift, hours this week, and the pay rules.
+  - `watchCurrentEmployee`: the person whose profile is open, or null.
+  - The draft Subscriptions send more than the form. The server adds what only it knows, so every Feature gets the same numbers.
+  - The pay rules come with the draft as data, so a Feature checks against the same numbers the app uses: a break after 5 hours, 10 hours' rest between shifts, a 12-hour longest shift, 38 ordinary hours a week, and a late rate from 22:00.
+  - The draft is always the signed-in user's own: there is no employee input.
+- Writes: `approveLeave({ requestId })` and `declineLeave({ requestId, reason })`. Only the person's manager or HR may decide, never the person themselves. Paid leave needs enough balance. Without it the server refuses: "Kit Abernathy has 2 days of annual leave left, and this request needs 5." A decline needs a reason, which the person sees.
+- Navigation: `openEmployee({ employeeId })` takes the user to a person's profile, like the CRM's `openAccount`.
+- Privacy and permissions: the server checks all of these on every call.
+  - Everyone may see who is away and when, but not why: there is no leave type.
+  - A person's requests, balances and hours may be seen by the person, their manager and HR.
+  - A request the user may not see answers the same as one that doesn't exist, so ids can't be probed.
+  - On a profile the user doesn't look after, balances and hours come back null and upcoming leave has no type. The shape is the same, and the server decides what is filled in.
+- Surfaces: five, each with its own key and its own short list of capabilities.
+  - leave request checks (`hr-leave-checks`), beside the leave form, that get `watchDraftLeaveRequest` and `listWhoIsAway`
+  - timesheet checks (`hr-shift-checks`), beside the shift form, that get `watchDraftShift` only
+  - a dashboard widget (`hr-dashboard-widget`), the home page tiles, that gets `listWhoIsAway` and `listLeaveRequests`, read only
+  - an Approvals page (`hr-approvals`) that gets `listLeaveRequests`, `listWhoIsAway`, `approveLeave`, `declineLeave` and `openEmployee`
+  - a profile panel (`hr-employee-panel`), beside a person's profile, that gets `watchCurrentEmployee` and `listWhoIsAway`
+- Left out: submitting or editing a leave request or a shift, changing balances or entitlements, editing a person's details, pay or role, approving timesheets and pay runs, and deleting requests or shifts. They change money, change someone's record, or act for a person who didn't ask. The form is the app's, so a person sends it. Pay rates, email and phone are left out of the data too, and so is the kind of leave for people the user doesn't look after.
+- Samples: both draft samples break the rules on purpose. The leave request is 3 days short, with short notice and two teammates away. The shift is too long, with too short a break, too little rest and overtime. A check Feature designed against a draft where everything is fine only knows how to say "fine". The sample names (Ada Brook, Jules Park, the Dock Road site) are not the seed's.
+- Teaches:
+  - checking the app's own form with Features that can read the draft but can't change or send it
+  - adding what only the server knows to the draft, so every Feature gets the same numbers
+  - sending rules with the draft as data
+  - showing who is away without showing why
+  - answering the same for a record the user may not see as for one that doesn't exist
+  - keeping one result shape and letting the server decide what is filled in
+  - writing draft samples that break the rules
+  - mixing Features with the app's own UI: the forms, the People directory and the profile details are the app's own, and the outlines show which parts are Features. That's how most products will start.
+
+The full reasoning for each choice is in `src/lib/hr/CAPABILITIES.md`.
 
 ### Helpdesk
 
@@ -86,20 +127,24 @@ This is the plan, and it will change as the apps get built.
 src/
   routes/
     crm/                 pages, and the API routes under crm/api/
+    hr/                  pages, and the API routes under hr/api/
     helpdesk/            (planned)
     projects/            (planned)
     api/rough-token/[app]/  signs the Rough identity token
   lib/
     crm/                 schema.ts, capabilities.ts, surface-info.ts, surfaces.ts,
-                         client.ts, ui/, CAPABILITIES.md
+                         client.ts, CAPABILITIES.md
+    hr/                  the same files for the HR app, and ui/
     helpdesk/            (planned)
     projects/            (planned)
     server/
       crm/               seed.ts, state.ts (in-memory data), api.ts (the API
                          and its permission checks), http.ts, load.ts
+      hr/                the same files for the HR app
       rough/             token.ts (signing), identity.ts (who the visitor is)
     patterns/            shared UI: FeatureGallery, FeatureSlot (record panel,
-                         widget), EmptyState, BuildButton
+                         widget), FeatureFrame and SurfaceFrame (the outlines),
+                         EmptyState, BuildButton, PageHead, ExampleBar
     rough/               session.svelte.ts: one Rough client for all of an
                          app's Surfaces
 ```
