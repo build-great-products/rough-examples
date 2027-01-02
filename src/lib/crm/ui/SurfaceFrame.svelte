@@ -16,22 +16,26 @@ let { surfaceKey, children }: { surfaceKey: string; children: Snippet } =
 
 <style>
 .surface-frame {
+  /* The outline is drawn outside the box with shadows, so turning it on or
+     off never moves or resizes anything inside. */
+  --ring: 10px;
   position: relative;
   min-width: 0;
-  padding: var(--space-5) var(--space-4) var(--space-4);
-  border: 1.5px solid var(--rough);
-  border-radius: 16px;
+  border-radius: 6px;
   background: var(--rough-soft);
+  box-shadow:
+    0 0 0 var(--ring) var(--rough-soft),
+    0 0 0 calc(var(--ring) + 1.5px) var(--rough);
   transition:
-    border-color 160ms ease-out,
-    background-color 160ms ease-out,
-    padding 160ms ease-out;
+    box-shadow 160ms ease-out,
+    background-color 160ms ease-out;
 }
 
 .label {
   position: absolute;
-  top: 0;
-  left: var(--space-3);
+  z-index: 1;
+  top: calc(-1 * var(--ring) - 0.75px);
+  left: 0;
   max-width: calc(100% - var(--space-5));
   margin: 0;
   padding: 1px var(--space-2);
@@ -56,9 +60,8 @@ code {
 }
 
 :global([data-outlines="off"]) .surface-frame {
-  padding: 0;
-  border-color: transparent;
   background: transparent;
+  box-shadow: none;
 }
 
 :global([data-outlines="off"]) .label {

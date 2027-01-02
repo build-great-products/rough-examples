@@ -79,7 +79,7 @@ const account = $derived(data.account)
 @media (min-width: 1100px) {
   .layout {
     grid-template-columns: minmax(0, 1fr) 340px;
-    gap: var(--space-5);
+    gap: var(--space-6);
     align-items: start;
   }
 }
