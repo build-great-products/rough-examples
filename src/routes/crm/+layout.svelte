@@ -88,7 +88,7 @@ const toggleOutlines = () => {
     </span>
     <button type="button" class="outline-toggle" aria-pressed={outlines} onclick={toggleOutlines}>
       <span class="switch" aria-hidden="true"></span>
-      <span>Outline{' '}<span class="long">Rough Surfaces</span></span>
+      <span>Outline{' '}<span class="long">Rough Features</span></span>
     </button>
     <a class="source" href="https://github.com/build-great-products/rough-examples/tree/main/src/lib/crm">Source</a>
   </div>

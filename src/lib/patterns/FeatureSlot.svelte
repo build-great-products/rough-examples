@@ -3,6 +3,7 @@ import type { RoughSession } from '#lib/rough/session.svelte.ts'
 
 import BuildButton from './BuildButton.svelte'
 import EmptyState from './EmptyState.svelte'
+import FeatureFrame from './FeatureFrame.svelte'
 
 // A place on a page for one Surface's Features: a record panel, a
 // dashboard widget or a page's main body. Mounts every published Feature
@@ -42,7 +43,9 @@ const features = $derived(session.features[surfaceKey] ?? [])
   {:else if session.ready}
     <div class="features" class:grid={layout === 'grid'}>
       {#each features as feature (feature.id)}
-        <div class="feature" {@attach session.mount(surfaceKey, feature.id)}></div>
+        <FeatureFrame name={feature.name}>
+          <div class="feature" {@attach session.mount(surfaceKey, feature.id)}></div>
+        </FeatureFrame>
       {/each}
     </div>
   {/if}
@@ -70,7 +73,7 @@ h2 {
 
 .features {
   display: grid;
-  gap: 12px;
+  gap: 20px;
   min-width: 0;
 }
 
@@ -78,12 +81,12 @@ h2 {
   /* Masonry: widgets flow down columns at their own height, no row gaps. */
   display: block;
   columns: 280px;
-  column-gap: 12px;
+  column-gap: 20px;
 }
 
-.grid .feature {
+.grid > :global(*) {
   break-inside: avoid;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
 }
 
 .feature {

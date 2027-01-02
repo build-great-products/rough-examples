@@ -8,6 +8,7 @@ import { page } from '$app/state'
 import { getCrm } from '#lib/crm/context.ts'
 import { REPORTS } from '#lib/crm/surface-info.ts'
 import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
+import FeatureFrame from '#lib/patterns/FeatureFrame.svelte'
 
 // One report, full width. The id comes from the URL, so it is checked
 // against the Surface's published Features before it is mounted.
@@ -70,7 +71,9 @@ const showCurrent: Attachment<HTMLElement> = (element) => {
   </header>
   <SurfaceFrame surfaceKey={REPORTS.key}>
     {#key feature.id}
-      <div class="feature" data-rough-status={rough.status} {@attach rough.mount(REPORTS.key, feature.id)}></div>
+      <FeatureFrame name={feature.name}>
+        <div class="feature" data-rough-status={rough.status} {@attach rough.mount(REPORTS.key, feature.id)}></div>
+      </FeatureFrame>
     {/key}
   </SurfaceFrame>
 {:else if rough.status === 'unconfigured'}
