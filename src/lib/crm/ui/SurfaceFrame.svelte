@@ -66,6 +66,14 @@ code {
   visibility: hidden;
 }
 
+/* On a phone the Surface label would sit on top of the Feature tags, and
+   the Feature tags matter more. */
+@media (max-width: 640px) {
+  .label {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .surface-frame,
   .label {
