@@ -75,9 +75,15 @@ h2 {
 }
 
 .grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  /* Each widget keeps its own height instead of stretching to its row. */
-  align-items: start;
+  /* Masonry: widgets flow down columns at their own height, no row gaps. */
+  display: block;
+  columns: 280px;
+  column-gap: 12px;
+}
+
+.grid .feature {
+  break-inside: avoid;
+  margin-bottom: 12px;
 }
 
 .feature {
