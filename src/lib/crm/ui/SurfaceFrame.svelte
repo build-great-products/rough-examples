@@ -49,6 +49,9 @@ let { surfaceKey, children }: { surfaceKey: string; children: Snippet } =
   white-space: nowrap;
   text-overflow: ellipsis;
   transform: translateY(-50%);
+  transition:
+    opacity 160ms ease-out,
+    visibility 160ms;
 }
 
 code {
@@ -60,16 +63,21 @@ code {
 }
 
 :global([data-outlines="off"]) .surface-frame {
+  /* Same ring size, transparent colours: the outline fades, it does not shrink. */
   background: transparent;
-  box-shadow: none;
+  box-shadow:
+    0 0 0 var(--ring) transparent,
+    0 0 0 calc(var(--ring) + 1.5px) transparent;
 }
 
 :global([data-outlines="off"]) .label {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .surface-frame {
+  .surface-frame,
+  .label {
     transition: none;
   }
 }
