@@ -5,9 +5,9 @@ import type { PageProps } from './$types'
 
 import { getCrm } from '#lib/crm/context.ts'
 import { ACCOUNT_PAGE, ACCOUNT_PANEL } from '#lib/crm/surface-info.ts'
-import PageHead from '#lib/crm/ui/PageHead.svelte'
-import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
 import FeatureSlot from '#lib/patterns/FeatureSlot.svelte'
+import PageHead from '#lib/patterns/PageHead.svelte'
+import SurfaceFrame from '#lib/patterns/SurfaceFrame.svelte'
 
 // The account's name and details stay in the page head; the body is the
 // account page Surface, with the panel Surface beside it. Features on both

@@ -3,9 +3,9 @@ import SquaresFour from 'phosphor-svelte/lib/SquaresFour'
 
 import { getCrm } from '#lib/crm/context.ts'
 import { DASHBOARD_WIDGET } from '#lib/crm/surface-info.ts'
-import PageHead from '#lib/crm/ui/PageHead.svelte'
-import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
 import FeatureSlot from '#lib/patterns/FeatureSlot.svelte'
+import PageHead from '#lib/patterns/PageHead.svelte'
+import SurfaceFrame from '#lib/patterns/SurfaceFrame.svelte'
 
 // The whole dashboard is the widget Surface: every tile on it is a Feature.
 

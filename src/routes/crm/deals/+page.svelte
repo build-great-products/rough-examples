@@ -3,10 +3,10 @@ import Handshake from 'phosphor-svelte/lib/Handshake'
 
 import { getCrm } from '#lib/crm/context.ts'
 import { DEALS } from '#lib/crm/surface-info.ts'
-import PageHead from '#lib/crm/ui/PageHead.svelte'
-import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
 import BuildButton from '#lib/patterns/BuildButton.svelte'
 import FeatureSlot from '#lib/patterns/FeatureSlot.svelte'
+import PageHead from '#lib/patterns/PageHead.svelte'
+import SurfaceFrame from '#lib/patterns/SurfaceFrame.svelte'
 
 // The page body is the Deals Surface: the deal board is a Feature.
 

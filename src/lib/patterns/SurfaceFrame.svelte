@@ -2,8 +2,8 @@
 import type { Snippet } from 'svelte'
 
 // Marks a part of the page where Rough Features show: a dashed outline in
-// the Rough colour with a label naming the Surface. The toggle in the top bar
-// turns every outline off by setting data-outlines="off" on the CRM root.
+// the Rough colour with a label naming the Surface. The toggle in the example
+// bar turns every outline off by setting data-outlines="off" on the app root.
 
 let { surfaceKey, children }: { surfaceKey: string; children: Snippet } =
   $props()

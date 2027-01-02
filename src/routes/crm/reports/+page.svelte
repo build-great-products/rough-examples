@@ -3,10 +3,10 @@ import ChartBar from 'phosphor-svelte/lib/ChartBar'
 
 import { getCrm } from '#lib/crm/context.ts'
 import { REPORTS } from '#lib/crm/surface-info.ts'
-import PageHead from '#lib/crm/ui/PageHead.svelte'
-import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
 import BuildButton from '#lib/patterns/BuildButton.svelte'
 import FeatureGallery from '#lib/patterns/FeatureGallery.svelte'
+import PageHead from '#lib/patterns/PageHead.svelte'
+import SurfaceFrame from '#lib/patterns/SurfaceFrame.svelte'
 
 const { rough } = getCrm()
 </script>

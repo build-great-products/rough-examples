@@ -18,6 +18,8 @@ import { createCrmClient } from '#lib/crm/client.ts'
 import { setCrm } from '#lib/crm/context.ts'
 import { initials } from '#lib/crm/format.ts'
 import { SURFACE_KEYS } from '#lib/crm/surface-info.ts'
+import ExampleBar from '#lib/patterns/ExampleBar.svelte'
+import { Outlines } from '#lib/patterns/outlines.svelte.ts'
 import { RoughSession } from '#lib/rough/session.svelte.ts'
 
 let { data, children }: LayoutProps = $props()
@@ -56,42 +58,17 @@ const ROLE_LABELS = {
   viewer: 'Viewer',
 }
 
-// Outlines around the places Rough Features show. On by default; the
-// visitor's choice is kept in localStorage.
-const OUTLINES_KEY = 'rough-examples:surface-outlines'
-let outlines = $state(true)
-
-$effect(() => {
-  try {
-    outlines = localStorage.getItem(OUTLINES_KEY) !== 'off'
-  } catch {
-    // Storage can be blocked; keep the default.
-  }
-})
-
-const toggleOutlines = () => {
-  outlines = !outlines
-  try {
-    localStorage.setItem(OUTLINES_KEY, outlines ? 'on' : 'off')
-  } catch {
-    // Storage can be blocked; the choice lasts until the page reloads.
-  }
-}
+// Outlines around the places Rough Features show.
+const outlines = new Outlines()
+$effect(outlines.load)
 </script>
 
-<div class="crm" data-outlines={outlines ? 'on' : 'off'} {@attach rough.attach}>
-  <div class="example-bar">
-    <span class="where">
-      <a class="back" href="/">Rough examples</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <span>CRM</span>
-    </span>
-    <button type="button" class="outline-toggle" aria-pressed={outlines} onclick={toggleOutlines}>
-      <span class="switch" aria-hidden="true"></span>
-      <span>Outline{' '}<span class="long">Rough Features</span></span>
-    </button>
-    <a class="source" href="https://github.com/build-great-products/rough-examples/tree/main/src/lib/crm">Source</a>
-  </div>
+<div class="crm" data-outlines={outlines.on ? 'on' : 'off'} {@attach rough.attach}>
+  <ExampleBar
+    app="CRM"
+    source="https://github.com/build-great-products/rough-examples/tree/main/src/lib/crm"
+    {outlines}
+  />
   <header class="top">
     <div class="top-inner">
       <a class="brand" href="/crm">
@@ -194,83 +171,6 @@ const toggleOutlines = () => {
 .crm :global(h3) {
   font-weight: 700;
   letter-spacing: -0.015em;
-}
-
-.example-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-4);
-  padding: 4px var(--space-4);
-  background: var(--ink);
-  color: #d9d2c7;
-  font-size: var(--text-meta);
-}
-
-.example-bar :global(:focus-visible) {
-  outline-color: var(--marker);
-}
-
-.where {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.example-bar a {
-  color: #fff;
-  text-decoration: none;
-}
-
-.example-bar a:hover {
-  text-decoration: underline;
-}
-
-.outline-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-left: auto;
-  padding: 2px var(--space-1);
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
-}
-
-.switch {
-  position: relative;
-  width: 26px;
-  height: 14px;
-  border-radius: 7px;
-  background: #8c8479;
-  transition: background-color 160ms ease-out;
-}
-
-.switch::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 160ms ease-out;
-}
-
-.outline-toggle[aria-pressed="true"] .switch {
-  background: #b08ad0;
-}
-
-.outline-toggle[aria-pressed="true"] .switch::after {
-  transform: translateX(12px);
-}
-
-.example-bar .source {
-  color: #d9d2c7;
-  text-decoration: underline;
 }
 
 .top {
@@ -389,21 +289,6 @@ nav {
   font-size: var(--text-meta);
 }
 
-@media (max-width: 479px) {
-  .example-bar {
-    column-gap: var(--space-3);
-  }
-
-  .long {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
 @media (min-width: 900px) {
   .top-inner {
     flex-wrap: nowrap;
@@ -426,13 +311,6 @@ nav {
 
   .main {
     padding: var(--space-7) var(--space-6) var(--space-7);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .switch,
-  .switch::after {
-    transition: none;
   }
 }
 </style>

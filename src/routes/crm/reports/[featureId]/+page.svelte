@@ -7,8 +7,8 @@ import { page } from '$app/state'
 
 import { getCrm } from '#lib/crm/context.ts'
 import { REPORTS } from '#lib/crm/surface-info.ts'
-import SurfaceFrame from '#lib/crm/ui/SurfaceFrame.svelte'
 import FeatureFrame from '#lib/patterns/FeatureFrame.svelte'
+import SurfaceFrame from '#lib/patterns/SurfaceFrame.svelte'
 
 // One report, full width. The id comes from the URL, so it is checked
 // against the Surface's published Features before it is mounted.
