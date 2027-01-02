@@ -1,7 +1,8 @@
 import type { PublicRoughConfig } from '#lib/rough/types.ts'
 import type { TokenAccount, TokenUser } from './token.ts'
 
-import { VISITOR_ID } from '#lib/server/crm/seed.ts'
+import { VISITOR_ID as CRM_VISITOR_ID } from '#lib/server/crm/seed.ts'
+import { VISITOR_ID as HR_VISITOR_ID } from '#lib/server/hr/seed.ts'
 
 import { getRoughConfig, mintRoughToken } from './token.ts'
 
@@ -9,18 +10,27 @@ import { getRoughConfig, mintRoughToken } from './token.ts'
 // visitor is the same example user in one shared account, so everyone sees
 // the same published Features. A real app takes both from its session.
 
-type AppSlug = 'crm'
+type AppSlug = 'crm' | 'hr'
 
 const IDENTITIES: Record<AppSlug, { user: TokenUser; account: TokenAccount }> =
   {
     crm: {
       user: {
         // The same user the CRM's API acts as, so Feature owners match.
-        id: VISITOR_ID,
+        id: CRM_VISITOR_ID,
         name: 'Maya Okafor',
         email: 'maya@examples.rough.app',
       },
       account: { id: 'quillfeather', name: 'Quillfeather' },
+    },
+    hr: {
+      user: {
+        // The same person the HR API acts as.
+        id: HR_VISITOR_ID,
+        name: 'Noa Fairbairn',
+        email: 'noa@examples.rough.app',
+      },
+      account: { id: 'brambleway', name: 'Brambleway' },
     },
   }
 

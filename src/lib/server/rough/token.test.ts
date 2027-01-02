@@ -46,6 +46,24 @@ describe('the Rough token', () => {
     expect((payload.exp ?? 0) - (payload.iat ?? 0)).toBe(300)
   })
 
+  test('the HR app signs for Noa, in its own account and project', async () => {
+    const { publicKey, vars } = await setup()
+    const response = await roughTokenResponse(
+      { ...vars, ROUGH_PROJECT_ID_HR: 'proj-hr' },
+      'hr',
+    )
+    const { token } = (await response.json()) as { token: string }
+    const { payload } = await jwtVerify(token, publicKey, {
+      issuer: 'proj-hr',
+      audience: 'rough:session',
+      subject: 'emp_noa',
+    })
+    expect(payload.rough).toMatchObject({
+      account: { id: 'brambleway', name: 'Brambleway' },
+    })
+    expect((await roughTokenResponse(vars, 'hr')).status).toBe(503)
+  })
+
   test('answers 503 until set up, and 404 for an unknown app', async () => {
     expect((await roughTokenResponse({}, 'crm')).status).toBe(503)
     const { vars } = await setup()

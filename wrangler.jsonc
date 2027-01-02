@@ -27,7 +27,8 @@
     // One Rough project per example app: ROUGH_PROJECT_ID_<SLUG>, the
     // project's public ID. An app whose project ID is empty shows without
     // Rough.
-    "ROUGH_PROJECT_ID_CRM": "examples-crm-YQCVTWCM44"
+    "ROUGH_PROJECT_ID_CRM": "examples-crm-YQCVTWCM44",
+    "ROUGH_PROJECT_ID_HR": "examples-hr-QZB58G072Z"
   }
   // Secret (wrangler secret put): ROUGH_SIGNING_PRIVATE_KEY_PEM, the signing
   // key's PKCS#8 PEM (escaped \n line breaks are fine). Local values, which
