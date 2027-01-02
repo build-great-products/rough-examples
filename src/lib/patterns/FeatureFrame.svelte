@@ -28,7 +28,9 @@ let { name, children }: { name: string; children: Snippet } = $props()
 .tag {
   position: absolute;
   z-index: 1;
-  top: -4.5px;
+  /* Offset with transform only: a negative top breaks column balancing in
+     Chrome when the Feature sits in a masonry layout. */
+  top: 0;
   left: 10px;
   max-width: calc(100% - 20px);
   padding: 0 6px;
@@ -41,7 +43,7 @@ let { name, children }: { name: string; children: Snippet } = $props()
   line-height: 1.6;
   white-space: nowrap;
   text-overflow: ellipsis;
-  transform: translateY(-50%);
+  transform: translateY(calc(-50% - 4.5px));
   pointer-events: none;
   transition:
     opacity 160ms ease-out,

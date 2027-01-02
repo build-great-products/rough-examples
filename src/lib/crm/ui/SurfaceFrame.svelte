@@ -31,7 +31,8 @@ let { surfaceKey, children }: { surfaceKey: string; children: Snippet } =
   position: absolute;
   z-index: 1;
   top: calc(-1 * var(--ring) - 0.5px);
-  left: 0;
+  /* Right end of the line, clear of the tags on the Features inside. */
+  right: 0;
   max-width: calc(100% - var(--space-5));
   margin: 0;
   padding: 0 6px;
